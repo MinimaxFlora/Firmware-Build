@@ -8,8 +8,10 @@
   (`## ✨ ZeroWrt vX.Y.Z 更新内容`, firmware info, package summary, SHA256
   block, history pointer). Change the template in the script, not by hand
   on the release page.
-- Assets: `ZeroWrt-<version>-x86-64-generic-squashfs-combined.img.gz`,
-  `…-combined-efi.img.gz`, `ZeroWrt-<version>-x86-64.manifest`,
+- One release per version: `v<24.10.x>` and `v<25.12.x>` (25.12 marked Latest).
+- Assets per release: x86-64 `ZeroWrt-<version>-x86-64-generic-squashfs-combined.img.gz` +
+  `…-combined-efi.img.gz`, rockchip `ZeroWrt-<version>-rockchip-armv8-friendlyarm_nanopi-r4s-…`,
+  both targets' `.manifest` files,
   `sha256sums.txt`.
 
 ## When a release happens

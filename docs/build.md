@@ -7,7 +7,7 @@ All in `.github/workflows/build.yml` (step *Build firmware*) plus
 
 | Setting | Value | Notes |
 | --- | --- | --- |
-| arch / profile | `x86-64` / `generic` | Only target for now |
+| arch / profile | `x86-64` / `generic`, `rockchip-armv8` / `friendlyarm_nanopi-r4s` | Matrix: 24.10 + 25.12 × both targets, one release per version |
 | version | detected latest 25.12.x | Exact version passed to the builder |
 | rootfs_partsize | `1024` MB | Raise if the package set outgrows it |
 | lan_ip | `10.0.0.1` | First-boot uci-defaults |
@@ -41,7 +41,7 @@ the same `INPUT_*` environment, but the build workflow is the reference.
 
 ## Changing the package set
 
-1. Confirm the package exists for x86_64 / 25.12 (official feed or
+1. Confirm the package exists for x86_64 + aarch64_generic / 24.10 + 25.12 (official feed or
    `https://package.tatalvpai.vip/openwrt-25.12/x86_64/index.json` /
    `https://opkg.tatalvpai.vip/openwrt-25.12/x86_64/index.json`).
 2. Add it (and its `luci-i18n-*-zh-cn` if it has one) to

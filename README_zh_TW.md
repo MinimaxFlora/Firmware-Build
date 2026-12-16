@@ -1,23 +1,31 @@
+<div align="center">
+
 <p align="center">
-  <img src="assets/banner-zh_TW.jpg" alt="ZeroWrt" width="100%">
+  <img src="assets/banner.jpg" alt="ZeroWrt">
 </p>
 
 <p align="center">
-  <strong>OpenWrt 25.12 · x86-64 · ZeroWrt 韌體自動建置</strong>
+  <b>OpenWrt 24.10 + 25.12 · x86-64 + rockchip · nginx + Argon · 簽名軟體源</b><br>
+  由 GitHub Actions 基於官方 ImageBuilder 全自動建置的 <b>ZeroWrt</b> 韌體。
 </p>
 
-<p align="center">
-  <a href="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml"><img alt="Build" src="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml/badge.svg"></a>
-  <a href="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml"><img alt="QC" src="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml/badge.svg"></a>
-  <a href="https://github.com/MinimaxFlora/Firmware-Build/releases"><img alt="Release" src="https://img.shields.io/github/v/release/MinimaxFlora/Firmware-Build?label=release&color=blue"></a>
-  <a href="https://github.com/MinimaxFlora/Firmware-Build/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/MinimaxFlora/Firmware-Build?label=stars&color=yellow"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
-  <img alt="OpenWrt" src="https://img.shields.io/badge/OpenWrt-25.12-00A98F?logo=openwrt&logoColor=white">
-</p>
+[![Build](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml/badge.svg)](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml)
+[![QC](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml/badge.svg)](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml)
+[![Release](https://img.shields.io/github/v/release/MinimaxFlora/Firmware-Build?label=release&color=blue)](https://github.com/MinimaxFlora/Firmware-Build/releases)
+[![Downloads](https://img.shields.io/github/downloads/MinimaxFlora/Firmware-Build/total?label=downloads&color=success)](https://github.com/MinimaxFlora/Firmware-Build/releases)
+[![Stars](https://img.shields.io/github/stars/MinimaxFlora/Firmware-Build?style=flat&color=yellow)](https://github.com/MinimaxFlora/Firmware-Build/stargazers)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<p align="center">
-  <a href="README_zh.md">简体中文</a> · <a href="README_zh_TW.md">繁體中文</a> · <a href="README.md">English</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
-</p>
+[![OpenWrt](https://img.shields.io/badge/OpenWrt-24.10%20%2B%2025.12-00A98F?logo=openwrt&logoColor=white)](#)
+[![Target](https://img.shields.io/badge/target-x86%2F64%20%2B%20rockchip-informational)](#)
+[![Builder](https://img.shields.io/badge/builder-ImageBuilder-informational)](https://github.com/MinimaxFlora/gh-action-imagebuilder)
+[![Feeds](https://img.shields.io/badge/feeds-signed-brightgreen)](https://package.tatalvpai.vip/)
+
+[简体中文](README_zh.md) · 繁體中文 · [English](README.md) · [日本語](README_ja.md) · [한국어](README_ko.md)
+
+[**下載**](https://github.com/MinimaxFlora/Firmware-Build/releases) · [**建置**](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml) · [**package 源**](https://package.tatalvpai.vip/) · [**helloworld 源**](https://opkg.tatalvpai.vip/) · [**文件**](docs/README.md)
+
+</div>
 
 ---
 
@@ -99,6 +107,10 @@ Fork 本倉庫後執行 **Actions → Build ZeroWrt firmware → Run workflow**�
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 按軟體包清單、LAN IP `10.0.0.1` 與預設密碼（僅嵌入雜湊）建置韌體。
 4. `scripts/assert-manifest.sh` 斷言每個預期軟體包都在 manifest 中。
 5. 映像檔重新命名為 `ZeroWrt-<版本>-…`，產生校驗後以 tag + release `v<版本>` 發布。
+
+## 📚 文件
+
+Agent/貢獻者文件位於 [`docs/`](docs/README.md)——先讀 [`docs/ai-quickstart.md`](docs/ai-quickstart.md)。
 
 ## ❓ 常見問題
 

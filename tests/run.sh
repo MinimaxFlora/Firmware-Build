@@ -54,4 +54,13 @@ else
     fail=1
 fi
 
+# per-target package set: 24.10 drops apk-only, rockchip swaps autocore
+pkgs24="$(bash scripts/packages-for.sh 24.10 rockchip-armv8)"
+if grep -qx "autocore-arm" <<<"${pkgs24}" && ! grep -qE "^(apk-openssl|autocore-x86)$" <<<"${pkgs24}"; then
+    echo "ok - packages-for 24.10/rockchip adjusts set"
+else
+    echo "FAIL - packages-for 24.10/rockchip"
+    fail=1
+fi
+
 exit "${fail}"

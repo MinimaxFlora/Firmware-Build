@@ -6,13 +6,14 @@
 ## 1. What this is
 
 **Firmware-Build** builds the **ZeroWrt** firmware: a ready-to-flash OpenWrt
-image for **x86-64 (generic profile)**, produced by GitHub Actions from the
+images for **x86-64 (generic)** and **rockchip-armv8 (NanoPi R4S)**, produced by GitHub Actions from the
 official ImageBuilder via
 [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)
 (pinned `@v8.2`). No Docker, no full source compile.
 
-- Series is pinned to **25.12 (apk)**; the latest point release is detected
-  automatically (25.12.6 at the time of writing).
+- Both series are built: latest **24.10.x (opkg)** and latest **25.12.x
+  (apk)**, detected automatically (24.10.8 / 25.12.6 at the time of writing),
+  one release per version with both targets' assets.
 - Release tag = OpenWrt version: `v25.12.6`.
 - Defaults: LAN `10.0.0.1`, root / `password`, nginx + LuCI + Argon,
   rootfs 1024 MB.
@@ -20,7 +21,7 @@ official ImageBuilder via
 ## 2. Build chain (the only correct order)
 
 ```
-detect latest 25.12.x (scripts/detect-version.sh)
+detect latest 24.10.x + 25.12.x (scripts/detect-version.sh <series>)
 → release v<version> already exists? stop (unless force)
 → read config/packages.txt
 → gh-action-imagebuilder builds firmware (official IB + two signed feeds)
@@ -39,7 +40,8 @@ Details: [`architecture.md`](architecture.md), [`release.md`](release.md).
 | `.github/workflows/build.yml` | Detect → build → assert → release |
 | `.github/workflows/qc.yml` | ShellCheck / shfmt / YAML / unit tests |
 | `.github/workflows/cleanup-runs.yml` | Weekly pruning of old workflow runs |
-| `scripts/detect-version.sh` | Latest 25.12.x from downloads.openwrt.org |
+| `scripts/detect-version.sh` | Latest point release of a series from downloads.openwrt.org |
+| `scripts/packages-for.sh` | Per-series/arch package set (apk-only drops on 24.10, autocore swap) |
 | `scripts/assert-manifest.sh` | Fails if any expected package is missing |
 | `scripts/release-notes.sh` | Release body in the house template |
 | `tests/run.sh` | Unit tests for the scripts and package-list hygiene |
@@ -49,7 +51,7 @@ Details: [`architecture.md`](architecture.md), [`release.md`](release.md).
 ## 4. Hard constraints
 
 1. **Tag = OpenWrt version.** Never invent `v1.0`-style firmware versions.
-2. **Package must exist** for x86_64 / 25.12 in the official feed or the two
+2. **Package must exist** for x86_64 + aarch64_generic / 24.10 + 25.12 in the official feed or the two
    signed feeds (`opkg.tatalvpai.vip`, `package.tatalvpai.vip`); apk
    hard-fails on unselectable packages. Check the feed `index.json` first.
 3. **Manifest assertion is not optional.** A silently dropped package must
@@ -57,7 +59,7 @@ Details: [`architecture.md`](architecture.md), [`release.md`](release.md).
 4. **Defaults are a contract** (IP, password, nginx, Argon, rootfs, target).
    The password is a documented default, embedded as a hash only; never add
    other plaintext secrets.
-5. **Series stays 25.12** until deliberately adopted; `detect-version.sh`
+5. **Series are 24.10 + 25.12** until deliberately changed; `detect-version.sh`
    takes the series as an argument for that day.
 6. **Five READMEs move together** on user-visible changes; banner language
    follows its README.
@@ -70,7 +72,7 @@ Details: [`architecture.md`](architecture.md), [`release.md`](release.md).
 bash tests/run.sh
 shellcheck scripts/*.sh tests/*.sh
 shfmt -i 4 -d scripts tests
-bash scripts/detect-version.sh   # prints e.g. 25.12.6
+bash scripts/detect-version.sh 25.12   # prints e.g. 25.12.6
 ```
 
 Full firmware verification is the build workflow itself; see
@@ -82,5 +84,5 @@ Full firmware verification is the build workflow itself; see
 | --- | --- |
 | Package not found / unselectable | Feed repos or `config/packages.txt` — see [`feeds.md`](feeds.md) |
 | ImageBuilder download / GetABISuffix / mkndx | gh-action-imagebuilder |
-| No new release | Upstream has no new 25.12.x yet — see [`release.md`](release.md) |
+| No new release | Upstream has no new point release yet — see [`release.md`](release.md) |
 | Manifest assertion failure | Package dropped during build; do not weaken the assertion |

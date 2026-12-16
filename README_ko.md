@@ -1,23 +1,31 @@
+<div align="center">
+
 <p align="center">
-  <img src="assets/banner-ko.jpg" alt="ZeroWrt" width="100%">
+  <img src="assets/banner.jpg" alt="ZeroWrt">
 </p>
 
 <p align="center">
-  <strong>OpenWrt 25.12 · x86-64 · ZeroWrt 펌웨어 자동 빌드</strong>
+  <b>OpenWrt 24.10 + 25.12 · x86-64 + rockchip · nginx + Argon · 서명 패키지 피드</b><br>
+  공식 ImageBuilder에서 GitHub Actions로 완전 자동 빌드되는 <b>ZeroWrt</b> 펌웨어.
 </p>
 
-<p align="center">
-  <a href="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml"><img alt="Build" src="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml/badge.svg"></a>
-  <a href="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml"><img alt="QC" src="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml/badge.svg"></a>
-  <a href="https://github.com/MinimaxFlora/Firmware-Build/releases"><img alt="Release" src="https://img.shields.io/github/v/release/MinimaxFlora/Firmware-Build?label=release&color=blue"></a>
-  <a href="https://github.com/MinimaxFlora/Firmware-Build/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/MinimaxFlora/Firmware-Build?label=stars&color=yellow"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
-  <img alt="OpenWrt" src="https://img.shields.io/badge/OpenWrt-25.12-00A98F?logo=openwrt&logoColor=white">
-</p>
+[![Build](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml/badge.svg)](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml)
+[![QC](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml/badge.svg)](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml)
+[![Release](https://img.shields.io/github/v/release/MinimaxFlora/Firmware-Build?label=release&color=blue)](https://github.com/MinimaxFlora/Firmware-Build/releases)
+[![Downloads](https://img.shields.io/github/downloads/MinimaxFlora/Firmware-Build/total?label=downloads&color=success)](https://github.com/MinimaxFlora/Firmware-Build/releases)
+[![Stars](https://img.shields.io/github/stars/MinimaxFlora/Firmware-Build?style=flat&color=yellow)](https://github.com/MinimaxFlora/Firmware-Build/stargazers)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<p align="center">
-  <a href="README_zh.md">简体中文</a> · <a href="README_zh_TW.md">繁體中文</a> · <a href="README.md">English</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
-</p>
+[![OpenWrt](https://img.shields.io/badge/OpenWrt-24.10%20%2B%2025.12-00A98F?logo=openwrt&logoColor=white)](#)
+[![Target](https://img.shields.io/badge/target-x86%2F64%20%2B%20rockchip-informational)](#)
+[![Builder](https://img.shields.io/badge/builder-ImageBuilder-informational)](https://github.com/MinimaxFlora/gh-action-imagebuilder)
+[![Feeds](https://img.shields.io/badge/feeds-signed-brightgreen)](https://package.tatalvpai.vip/)
+
+[简体中文](README_zh.md) · [繁體中文](README_zh_TW.md) · [English](README.md) · [日本語](README_ja.md) · 한국어
+
+[**다운로드**](https://github.com/MinimaxFlora/Firmware-Build/releases) · [**빌드**](https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml) · [**package 피드**](https://package.tatalvpai.vip/) · [**helloworld 피드**](https://opkg.tatalvpai.vip/) · [**문서**](docs/README.md)
+
+</div>
 
 ---
 
@@ -99,6 +107,10 @@
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)가 패키지 목록, LAN IP `10.0.0.1`, 기본 비밀번호(해시만 내장)로 빌드합니다.
 4. `scripts/assert-manifest.sh`가 모든 패키지 존재를 검증합니다.
 5. 이미지를 `ZeroWrt-<버전>-…`으로 바꾸고 체크섬과 함께 tag + release `v<버전>`로 공개합니다.
+
+## 📚 문서
+
+Agent/기여자 문서는 [`docs/`](docs/README.md)에 있습니다——[`docs/ai-quickstart.md`](docs/ai-quickstart.md)부터 읽으세요.
 
 ## ❓ 자주 묻는 질문
 
