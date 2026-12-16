@@ -141,10 +141,10 @@ jobs:
           while IFS= read -r f; do
             [[ -n "$f" ]] || continue
             base="$(basename "$f")"
-            cp "$f" "dist/ZeroWrt-${version}-${base#openwrt-${version}-}"
+            cp "$f" "dist/zerowrt-${version}-${base#openwrt-${version}-}"
           done <<<"${{ steps.build.outputs.firmware_files }}"
           cp "${{ steps.build.outputs.manifest_path }}" \
-            "dist/ZeroWrt-${version}-${{ matrix.label }}.manifest"
+            "dist/zerowrt-${version}-${{ matrix.label }}.manifest"
           ls -lh dist
 
       - name: Upload assets
@@ -191,7 +191,7 @@ jobs:
             echo "No assets for ${version} (release already exists), skipping."
             exit 0
           fi
-          (cd dist && sha256sum ZeroWrt-* >sha256sums.txt)
+          (cd dist && sha256sum zerowrt-* >sha256sums.txt)
           bash scripts/release-notes.sh "$version" dist/sha256sums.txt >release-notes.md
           if [[ "${{ inputs.force }}" == "true" ]]; then
             gh release delete "v${version}" --cleanup-tag --yes || true

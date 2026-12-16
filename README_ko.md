@@ -106,7 +106,7 @@
 2. release `v<버전>`이 이미 있으면 그대로 종료합니다.
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)가 패키지 목록, LAN IP `10.0.0.1`, 기본 비밀번호(해시만 내장)로 빌드합니다.
 4. `scripts/assert-manifest.sh`가 모든 패키지 존재를 검증합니다.
-5. 이미지를 `ZeroWrt-<버전>-…`으로 바꾸고 체크섬과 함께 tag + release `v<버전>`로 공개합니다.
+5. 이미지를 `zerowrt-<버전>-…`으로 바꾸고 체크섬과 함께 tag + release `v<버전>`로 공개합니다.
 
 ## 📚 문서
 

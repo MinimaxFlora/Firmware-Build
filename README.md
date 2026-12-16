@@ -106,7 +106,7 @@ Fork the repository and run **Actions → Build ZeroWrt firmware → Run workflo
 2. If release `v<version>` already exists, the run ends as a no-op.
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) builds the firmware with the package list, LAN IP `10.0.0.1` and the default password (embedded as a hash only).
 4. `scripts/assert-manifest.sh` verifies every expected package is in the manifest.
-5. Images are renamed to `ZeroWrt-<version>-…`, checksummed, and published as tag + release `v<version>`.
+5. Images are renamed to `zerowrt-<version>-…`, checksummed, and published as tag + release `v<version>`.
 
 ## 📚 Documentation
 

@@ -34,7 +34,7 @@ check "assert-manifest rejects dnsmasq coexistence" 1 \
     bash scripts/assert-manifest.sh "${tmp}/both.manifest" config/packages.txt
 
 # release notes carry version, address and checksums
-echo "abc123  ZeroWrt-25.12.6-x86-64-generic-squashfs-combined.img.gz" >"${tmp}/sums"
+echo "abc123  zerowrt-25.12.6-x86-64-generic-squashfs-combined.img.gz" >"${tmp}/sums"
 notes="$(bash scripts/release-notes.sh 25.12.6 "${tmp}/sums")"
 for needle in "ZeroWrt v25.12.6" "10.0.0.1" "abc123"; do
     if grep -qF "${needle}" <<<"${notes}"; then

@@ -106,7 +106,7 @@ Fork 本仓库后运行 **Actions → Build ZeroWrt firmware → Run workflow**�
 2. 若 release `v<版本>` 已存在，本次运行直接结束。
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 按软件包清单、LAN IP `10.0.0.1` 与默认密码（仅嵌入哈希）构建固件。
 4. `scripts/assert-manifest.sh` 断言每个预期软件包都在 manifest 中。
-5. 镜像重命名为 `ZeroWrt-<版本>-…`，生成校验后以 tag + release `v<版本>` 发布。
+5. 镜像重命名为 `zerowrt-<版本>-…`，生成校验后以 tag + release `v<版本>` 发布。
 
 ## 📚 文档
 

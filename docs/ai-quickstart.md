@@ -26,7 +26,7 @@ detect latest 24.10.x + 25.12.x (scripts/detect-version.sh <series>)
 → read config/packages.txt
 → gh-action-imagebuilder builds firmware (official IB + two signed feeds)
 → assert every package in manifest (scripts/assert-manifest.sh)
-→ rename assets ZeroWrt-<version>-…, sha256sums, manifest attached
+→ rename assets zerowrt-<version>-…, sha256sums, manifest attached
 → gh release create v<version> --latest (notes: scripts/release-notes.sh)
 ```
 

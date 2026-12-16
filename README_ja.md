@@ -106,7 +106,7 @@
 2. release `v<バージョン>` が既にあれば、そのまま終了します。
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) がパッケージリスト、LAN IP `10.0.0.1`、デフォルトパスワード（ハッシュのみ埋め込み）でビルドします。
 4. `scripts/assert-manifest.sh` が全パッケージの存在を検証します。
-5. イメージを `ZeroWrt-<バージョン>-…` に改名し、チェックサム付きで tag + release `v<バージョン>` として公開します。
+5. イメージを `zerowrt-<バージョン>-…` に改名し、チェックサム付きで tag + release `v<バージョン>` として公開します。
 
 ## 📚 ドキュメント
 

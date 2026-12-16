@@ -19,7 +19,7 @@ GitHub Actions (build.yml)
   │     ├─ first-boot defaults: LAN 10.0.0.1, root password hash, nginx, feeds + key
   │     └─ make image PROFILE=generic
   ├─ scripts/assert-manifest.sh ──► every expected package present?
-  └─ gh release create v<version> ──► ZeroWrt-<version>-*.img.gz + manifest + sha256sums
+  └─ gh release create v<version> ──► zerowrt-<version>-*.img.gz + manifest + sha256sums
 ```
 
 ## Design decisions
@@ -35,7 +35,7 @@ GitHub Actions (build.yml)
   ways that still produce an image; the manifest assertion turns "package
   missing" into a red build instead of a broken router.
 - **Asset renaming.** Upstream names (`openwrt-25.12.6-x86-64-…`) become
-  `ZeroWrt-25.12.6-x86-64-…` so downloads are unambiguous; the manifest and
+  `zerowrt-25.12.6-x86-64-…` so downloads are unambiguous; the manifest and
   `sha256sums.txt` travel with the images.
 - **Pinned builder.** `gh-action-imagebuilder@v8.2` is pinned so a builder
   change cannot silently alter the firmware; bump deliberately (Dependabot
