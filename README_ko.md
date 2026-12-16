@@ -29,13 +29,13 @@
 
 ---
 
-**Firmware-Build**는 **ZeroWrt** 펌웨어를 빌드합니다. x86-64용 바로 플래싱 가능한 OpenWrt 이미지로, 공식 ImageBuilder를 이용해 GitHub Actions에서 전자동으로 생성됩니다. 릴리스 태그는 베이스 OpenWrt 버전과 대응합니다(`v25.12.6`은 OpenWrt 25.12.6).
+**Firmware-Build**는 **ZeroWrt** 펌웨어를 빌드합니다. x86-64와 rockchip(NanoPi R2S/R4S/R5S, R76S는 25.12 전용)용 바로 플래싱 가능한 OpenWrt 이미지로, 공식 ImageBuilder를 이용해 GitHub Actions에서 전자동으로 생성됩니다. 릴리스 태그는 베이스 OpenWrt 버전과 대응합니다(`v25.12.6`은 OpenWrt 25.12.6).
 
 ## ✨ 하이라이트
 
 |  |  |
 | --- | --- |
-| 🔄 **버전 자동 감지** | 워크플로가 매일 OpenWrt 25.12.x 최신 버전을 감지하고 새 버전이 있을 때만 빌드합니다 |
+| 🔄 **버전 자동 감지** | 워크플로가 매일 OpenWrt 24.10.x와 25.12.x 최신 버전을 감지하고 새 버전이 있을 때만 빌드합니다 |
 | 📦 **공식 ImageBuilder** | [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)로 공식 tarball에서 sha256 검증 후 빌드. Docker 불필요, 전체 소스 빌드 불필요 |
 | 🌐 **서명된 피드** | 서드파티 패키지는 서명된 [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld)와 [openwrt_package](https://github.com/MinimaxFlora/openwrt_package)에서 가져오며 공유 서명 키가 내장되어 있습니다 |
 | 🧾 **내용 검증** | `config/packages.txt`의 패키지가 manifest에 없으면 빌드가 실패합니다 |
@@ -43,7 +43,7 @@
 
 ## ⬇️ 다운로드와 플래싱
 
-[Releases](https://github.com/MinimaxFlora/Firmware-Build/releases)에서 최신 이미지를 받아 `sha256sums.txt`로 검증한 뒤 `*-squashfs-combined.img.gz`(BIOS) 또는 `*-squashfs-combined-efi.img.gz`(UEFI)를 플래싱하세요.
+[Releases](https://github.com/MinimaxFlora/Firmware-Build/releases)에서 최신 이미지를 받아 `sha256sums.txt`로 검증한 뒤 기기에 맞는 이미지를 플래싱하세요(x86-64: `*-squashfs-combined.img.gz`(BIOS) 또는 `*-squashfs-combined-efi.img.gz`(UEFI), NanoPi: 보드에 맞는 `rockchip-armv8-friendlyarm_nanopi-*` 이미지. R76S는 25.12 전용).
 
 ## ⚙️ 기본 설정
 
@@ -53,7 +53,7 @@
 | 사용자 이름 / 비밀번호 | `root` / `password` — **첫 로그인 후 바로 변경하세요** |
 | 웹 서버 / 테마 | nginx + LuCI, Argon 테마 |
 | Rootfs 크기 | 1024 MB |
-| 대상 | x86-64, generic 프로파일 |
+| 대상 | x86-64(generic), rockchip-armv8(NanoPi R2S/R4S/R5S, R76S는 25.12 전용) |
 
 ## 📦 포함 패키지
 
@@ -98,11 +98,11 @@
 
 ## 🔨 직접 빌드
 
-저장소를 fork한 뒤 **Actions → Build ZeroWrt firmware → Run workflow**를 실행하세요. `force`를 선택하면 현재 버전을 다시 빌드해 재공개합니다. 패키지 변경은 `config/packages.txt`를 편집하세요(공식 피드나 서명 피드의 x86_64 / 25.12에 있어야 합니다).
+저장소를 fork한 뒤 **Actions → Build ZeroWrt firmware → Run workflow**를 실행하세요. `force`를 선택하면 현재 버전을 다시 빌드해 재공개합니다. 패키지 변경은 `config/packages.txt`를 편집하세요(공식 피드나 서명 피드의 두 시리즈(24.10 / 25.12)와 두 아키텍처(x86_64 / aarch64_generic)에 있어야 합니다).
 
 ## 🧩 작동 방식
 
-1. `scripts/detect-version.sh`가 downloads.openwrt.org에서 최신 25.12.x를 확인합니다.
+1. `scripts/detect-version.sh`가 downloads.openwrt.org에서 최신 24.10.x와 25.12.x를 확인합니다.
 2. release `v<버전>`이 이미 있으면 그대로 종료합니다.
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)가 패키지 목록, LAN IP `10.0.0.1`, 기본 비밀번호(해시만 내장)로 빌드합니다.
 4. `scripts/assert-manifest.sh`가 모든 패키지 존재를 검증합니다.
@@ -116,7 +116,7 @@ Agent/기여자 문서는 [`docs/`](docs/README.md)에 있습니다——[`docs/
 
 **새 릴리스가 없는 이유는?**
 
-업스트림이 새 25.12.x를 아직 내지 않아 매일 검사가 건너뜁니다.
+업스트림이 두 시리즈 모두 새 포인트 릴리스를 아직 내지 않아 매일 검사가 건너뜁니다.
 
 **IP나 비밀번호를 바꿀 수 있나요?**
 
@@ -124,7 +124,7 @@ fork의 `.github/workflows/build.yml`에서 `lan_ip` / `root_password`를 편집
 
 **패키지는 어디서 오나요?**
 
-공식 OpenWrt 피드와 자체 서명 피드 2곳입니다. 도메인과 서명 키가 펌웨어에 내장되어 플래싱 후에도 `apk`를 쓸 수 있습니다.
+공식 OpenWrt 피드와 자체 서명 피드 2곳입니다. 도메인과 서명 키가 펌웨어에 내장되어 플래싱 후에도 패키지 관리자(24.10은 `opkg`, 25.12는 `apk`)를 쓸 수 있습니다.
 
 ## 🙏 감사
 

@@ -43,5 +43,24 @@ jobs:
               yaml.safe_load(open(f))
               print("ok", f)
           PY
+      - name: Comments are English
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          bad = []
+          for root in ("scripts", "tests", "config", ".github"):
+              for f in pathlib.Path(root).rglob("*"):
+                  if not f.is_file():
+                      continue
+                  for n, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
+                      s = line.strip()
+                      comment = s if s.startswith("#") and not s.startswith("##") else ""
+                      if not comment and " #" in line:
+                          comment = line.split(" #", 1)[1]
+                      if re.search(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7a3]", comment):
+                          bad.append(f"{f}:{n}: {line.strip()}")
+          print("\n".join(bad) if bad else "ok - comments are English")
+          sys.exit(1 if bad else 0)
+          PY
       - name: Unit tests
         run: bash tests/run.sh

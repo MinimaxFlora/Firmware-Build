@@ -29,13 +29,13 @@
 
 ---
 
-**Firmware-Build** は **ZeroWrt** ファームウェアをビルドします。x86-64 向けのそのまま書き込める OpenWrt イメージで、公式 ImageBuilder を使って GitHub Actions 上で全自動で生成されます。リリースタグはベースの OpenWrt バージョンと対応します（`v25.12.6` は OpenWrt 25.12.6）。
+**Firmware-Build** は **ZeroWrt** ファームウェアをビルドします。x86-64 と rockchip（NanoPi R2S/R4S/R5S、R76S は 25.12 のみ）向けのそのまま書き込める OpenWrt イメージで、公式 ImageBuilder を使って GitHub Actions 上で全自動で生成されます。リリースタグはベースの OpenWrt バージョンと対応します（`v25.12.6` は OpenWrt 25.12.6）。
 
 ## ✨ ハイライト
 
 |  |  |
 | --- | --- |
-| 🔄 **バージョン自動検出** | ワークフローが毎日 OpenWrt 25.12.x の最新版を検出し、新版があるときだけビルドします |
+| 🔄 **バージョン自動検出** | ワークフローが毎日 OpenWrt 24.10.x と 25.12.x の最新版を検出し、新版があるときだけビルドします |
 | 📦 **公式 ImageBuilder** | [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) で公式 tarball から sha256 検証付きでビルド。Docker 不要、フルソースビルド不要 |
 | 🌐 **署名付きフィード** | サードパーティパッケージは署名付き [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) と [openwrt_package](https://github.com/MinimaxFlora/openwrt_package) から取得し、共有署名鍵は組み込み済み |
 | 🧾 **内容を検証** | `config/packages.txt` のパッケージが manifest に無ければビルドは失敗します |
@@ -43,7 +43,7 @@
 
 ## ⬇️ ダウンロードと書き込み
 
-[Releases](https://github.com/MinimaxFlora/Firmware-Build/releases) から最新イメージを取得し、`sha256sums.txt` で検証してから `*-squashfs-combined.img.gz`（BIOS）または `*-squashfs-combined-efi.img.gz`（UEFI）を書き込んでください。
+[Releases](https://github.com/MinimaxFlora/Firmware-Build/releases) から最新イメージを取得し、`sha256sums.txt` で検証してから、お使いのデバイス向けイメージを書き込んでください（x86-64：`*-squashfs-combined.img.gz`（BIOS）または `*-squashfs-combined-efi.img.gz`（UEFI）、NanoPi：ボードに対応する `rockchip-armv8-friendlyarm_nanopi-*` イメージ。R76S は 25.12 のみ）。
 
 ## ⚙️ デフォルト設定
 
@@ -53,7 +53,7 @@
 | ユーザー名 / パスワード | `root` / `password` — **初回ログイン後すぐに変更してください** |
 | Web サーバー / テーマ | nginx + LuCI、Argon テーマ |
 | Rootfs サイズ | 1024 MB |
-| ターゲット | x86-64、generic プロファイル |
+| ターゲット | x86-64（generic）、rockchip-armv8（NanoPi R2S/R4S/R5S、R76S は 25.12 のみ） |
 
 ## 📦 同梱パッケージ
 
@@ -98,11 +98,11 @@
 
 ## 🔨 自分でビルド
 
-リポジトリを fork して **Actions → Build ZeroWrt firmware → Run workflow** を実行してください。`force` を付けると現行版を再ビルドして再公開します。パッケージ変更は `config/packages.txt` を編集します（公式フィードか署名付きフィードの x86_64 / 25.12 に存在する必要があります）。
+リポジトリを fork して **Actions → Build ZeroWrt firmware → Run workflow** を実行してください。`force` を付けると現行版を再ビルドして再公開します。パッケージ変更は `config/packages.txt` を編集します（公式フィードか署名付きフィードの両系列（24.10 / 25.12）・両アーキテクチャ（x86_64 / aarch64_generic）に存在する必要があります）。
 
 ## 🧩 仕組み
 
-1. `scripts/detect-version.sh` が downloads.openwrt.org から最新 25.12.x を解決します。
+1. `scripts/detect-version.sh` が downloads.openwrt.org から最新 24.10.x と 25.12.x を解決します。
 2. release `v<バージョン>` が既にあれば、そのまま終了します。
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) がパッケージリスト、LAN IP `10.0.0.1`、デフォルトパスワード（ハッシュのみ埋め込み）でビルドします。
 4. `scripts/assert-manifest.sh` が全パッケージの存在を検証します。
@@ -116,7 +116,7 @@ Agent/コントリビューター向けドキュメントは [`docs/`](docs/READ
 
 **新しいリリースが無いのはなぜ？**
 
-上流が新しい 25.12.x をまだ出していないため、毎日のチェックはスキップされます。
+上流がどちらの系列でも新しいポイントリリースをまだ出していないため、毎日のチェックはスキップされます。
 
 **IP やパスワードは変更できますか？**
 
@@ -124,7 +124,7 @@ fork の `.github/workflows/build.yml` の `lan_ip` / `root_password` を編集�
 
 **パッケージの入手先は？**
 
-公式 OpenWrt フィードと自前の署名付きフィード2つです。ドメインと署名鍵はファームウェアに組み込まれ、書き込み後も `apk` が使えます。
+公式 OpenWrt フィードと自前の署名付きフィード2つです。ドメインと署名鍵はファームウェアに組み込まれ、書き込み後もパッケージマネージャ（24.10 は `opkg`、25.12 は `apk`）が使えます。
 
 ## 🙏 謝辞
 

@@ -12,12 +12,13 @@ build it (official ImageBuilder, feed import, first-boot provisioning).
 GitHub Actions (build.yml)
   ├─ scripts/detect-version.sh ──► downloads.openwrt.org (.versions.json → listing fallback)
   ├─ gh release view v<version> ──► exists? stop (idempotent daily schedule)
-  ├─ config/packages.txt ──► package list
+  ├─ config/packages.txt ──► scripts/packages-for.sh (per series/arch set)
   ├─ MinimaxFlora/gh-action-imagebuilder@v8.2
   │     ├─ official ImageBuilder tarball (sha256-verified, cached)
   │     ├─ sparse-clone openwrt_helloworld + openwrt_package opkg branches
+  │     │    (directory matching the series/arch being built)
   │     ├─ first-boot defaults: LAN 10.0.0.1, root password hash, nginx, feeds + key
-  │     └─ make image PROFILE=generic
+  │     └─ make image PROFILE=<generic|friendlyarm_nanopi-*>
   ├─ scripts/assert-manifest.sh ──► every expected package present?
   └─ gh release create v<version> ──► zerowrt-<version>-*.img.gz + manifest + sha256sums
 ```
@@ -25,9 +26,10 @@ GitHub Actions (build.yml)
 ## Design decisions
 
 - **Version detection, not pinning.** Point releases (25.12.6 → 25.12.7) need
-  no commit here; the daily schedule picks them up. The series (25.12) is
-  pinned in the workflow because the package set targets apk and the feeds'
-  `openwrt-25.12` directories.
+  no commit here; the daily schedule picks them up. The series (24.10 and
+  25.12) are pinned in the workflow matrix and adopted deliberately, since
+  each series has its own feed directories and package-manager format
+  (opkg on 24.10, apk on 25.12).
 - **Idempotent release.** The existence check runs before the expensive
   build, so schedule/push triggers are cheap no-ops when nothing changed.
   `force` is the explicit escape hatch for rebuilding the same version.

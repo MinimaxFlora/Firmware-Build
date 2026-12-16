@@ -19,8 +19,7 @@ check() { # name, expected-exit, command...
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
 
-# manifest assertion: complete list passes, missing package fails
-grep -v '^#' config/packages.txt | grep -v '^$' | sed 's/$/ 1.0-r1/' >"${tmp}/full.manifest"
+grep -Ev '^(#|$)' config/packages.txt | sed 's/$/ 1.0-r1/' >"${tmp}/full.manifest"
 check "assert-manifest accepts complete manifest" 0 \
     bash scripts/assert-manifest.sh "${tmp}/full.manifest" config/packages.txt
 grep -v '^luci-app-nikki ' "${tmp}/full.manifest" >"${tmp}/missing.manifest"
@@ -33,7 +32,6 @@ check "assert-manifest rejects missing package" 1 \
 check "assert-manifest rejects dnsmasq coexistence" 1 \
     bash scripts/assert-manifest.sh "${tmp}/both.manifest" config/packages.txt
 
-# release notes carry version, address and checksums
 echo "abc123  zerowrt-25.12.6-x86-64-generic-squashfs-combined.img.gz" >"${tmp}/sums"
 notes="$(bash scripts/release-notes.sh 25.12.6 "${tmp}/sums")"
 for needle in "ZeroWrt v25.12.6" "10.0.0.1" "abc123"; do
@@ -45,8 +43,7 @@ for needle in "ZeroWrt v25.12.6" "10.0.0.1" "abc123"; do
     fi
 done
 
-# package list hygiene: no duplicates, no stray whitespace
-dupes="$(grep -v '^#' config/packages.txt | grep -v '^$' | sort | uniq -d)"
+dupes="$(grep -Ev '^(#|$)' config/packages.txt | sort | uniq -d)"
 if [[ -z "${dupes}" ]]; then
     echo "ok - package list has no duplicates"
 else
@@ -54,7 +51,6 @@ else
     fail=1
 fi
 
-# per-target package set: 24.10 drops apk-only, rockchip swaps autocore
 pkgs24="$(bash scripts/packages-for.sh 24.10 rockchip-armv8)"
 if grep -qx "autocore-arm" <<<"${pkgs24}" && ! grep -qE "^(apk-openssl|autocore-x86)$" <<<"${pkgs24}"; then
     echo "ok - packages-for 24.10/rockchip adjusts set"

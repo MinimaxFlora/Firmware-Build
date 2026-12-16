@@ -3,3 +3,5 @@ dist/
 *.img.gz
 *.manifest
 release-notes.md
+/packages.txt
+/runs.tsv

@@ -10,7 +10,7 @@ series="${1:?series required}"
 arch="${2:?arch required}"
 cd "$(dirname "$0")/.."
 
-grep -v '^#' config/packages.txt | grep -v '^$' | while IFS= read -r pkg; do
+grep -Ev '^(#|$)' config/packages.txt | while IFS= read -r pkg; do
     if [[ "${series}" == "24.10" ]]; then
         case "${pkg}" in
         apk-openssl | luci-i18n-package-manager-zh-cn) continue ;;

@@ -1,15 +1,16 @@
 # Package feeds
 
 Third-party packages come from two self-hosted, signed feeds. The builder
-sparse-clones each repository's `opkg` branch directory
-`openwrt-25.12/x86_64`, imports the `.apk` files into ImageBuilder, and bakes
-the feed URLs plus the shared signing public key into the firmware so `apk`
-keeps working after flashing.
+sparse-clones each repository's `opkg` branch directory matching the series
+and architecture being built (e.g. `openwrt-25.12/x86_64`), imports the
+packages into ImageBuilder, and bakes the feed URLs plus the shared signing
+public key into the firmware so the package manager (`opkg` on 24.10, `apk`
+on 25.12) keeps working after flashing.
 
 | Feed | Repository | Firmware URL |
 | --- | --- | --- |
-| helloworld | [MinimaxFlora/openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) | `https://opkg.tatalvpai.vip/openwrt-25.12/x86_64` |
-| package | [MinimaxFlora/openwrt_package](https://github.com/MinimaxFlora/openwrt_package) | `https://package.tatalvpai.vip/openwrt-25.12/x86_64` |
+| helloworld | [MinimaxFlora/openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) | `https://opkg.tatalvpai.vip/openwrt-<series>/<arch>` |
+| package | [MinimaxFlora/openwrt_package](https://github.com/MinimaxFlora/openwrt_package) | `https://package.tatalvpai.vip/openwrt-<series>/<arch>` |
 
 Current split of this firmware's third-party set:
 

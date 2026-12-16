@@ -5,8 +5,9 @@
 
 ## 1. What this is
 
-**Firmware-Build** builds the **ZeroWrt** firmware: a ready-to-flash OpenWrt
-images for **x86-64 (generic)** and **rockchip-armv8 (NanoPi R2S/R4S/R5S/R76S)**, produced by GitHub Actions from the
+**Firmware-Build** builds the **ZeroWrt** firmware: ready-to-flash OpenWrt
+images for **x86-64 (generic)** and **rockchip-armv8 (NanoPi R2S/R4S/R5S,
+plus R76S on 25.12 only)**, produced by GitHub Actions from the
 official ImageBuilder via
 [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)
 (pinned `@v8.2`). No Docker, no full source compile.
@@ -27,7 +28,7 @@ detect latest 24.10.x + 25.12.x (scripts/detect-version.sh <series>)
 → gh-action-imagebuilder builds firmware (official IB + two signed feeds)
 → assert every package in manifest (scripts/assert-manifest.sh)
 → rename assets zerowrt-<version>-…, sha256sums, manifest attached
-→ gh release create v<version> --latest (notes: scripts/release-notes.sh)
+→ gh release create v<version> (25.12 marked Latest; notes: scripts/release-notes.sh)
 ```
 
 Details: [`architecture.md`](architecture.md), [`release.md`](release.md).
@@ -45,7 +46,7 @@ Details: [`architecture.md`](architecture.md), [`release.md`](release.md).
 | `scripts/assert-manifest.sh` | Fails if any expected package is missing |
 | `scripts/release-notes.sh` | Release body in the house template |
 | `tests/run.sh` | Unit tests for the scripts and package-list hygiene |
-| `README*.md` + `assets/banner*.jpg` | Five languages; banner text matches README language |
+| `README*.md` + `assets/banner.jpg` | Five languages sharing one banner |
 | `docs/` | This documentation set (English) |
 
 ## 4. Hard constraints
@@ -61,10 +62,10 @@ Details: [`architecture.md`](architecture.md), [`release.md`](release.md).
    other plaintext secrets.
 5. **Series are 24.10 + 25.12** until deliberately changed; `detect-version.sh`
    takes the series as an argument for that day.
-6. **Five READMEs move together** on user-visible changes; banner language
-   follows its README.
+6. **Five READMEs move together** on user-visible changes; all share the
+   single `assets/banner.jpg`.
 7. **No empty commits.** Batch, test, push once.
-8. **Clean Code comments**: why, not what.
+8. **Clean Code comments**, in English: why, not what.
 
 ## 5. Verify
 

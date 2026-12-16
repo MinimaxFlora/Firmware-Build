@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Prints the latest stable OpenWrt release of the 25.12 series.
-# The series is pinned because the package set targets apk (25.x);
-# a new series must be adopted deliberately, not by surprise.
+# Usage: detect-version.sh [series]   (default: 25.12)
+# Prints the latest stable point release of the given series. Series are
+# adopted deliberately in the workflow matrix, never by surprise here.
 SERIES="${1:-25.12}"
 DL="https://downloads.openwrt.org"
 

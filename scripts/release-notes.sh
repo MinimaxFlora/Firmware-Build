@@ -11,7 +11,7 @@ cat <<EOF
 
 ### 🆕 固件信息
 
-- 基于 OpenWrt **${version}** 官方 ImageBuilder 构建，含 x86-64（generic）与 rockchip-armv8（NanoPi R2S/R4S/R5S/R76S）x86-64 与四款 NanoPi 设备
+- 基于 OpenWrt **${version}** 官方 ImageBuilder 构建，含 x86-64（generic）与 rockchip-armv8（NanoPi R2S/R4S/R5S，R76S 仅 25.12）
 - 默认管理地址：\`10.0.0.1\`，用户名 \`root\`，密码 \`password\`
 - Web 服务：nginx + LuCI，主题：Argon
 - 第三方软件包来自签名源 opkg.tatalvpai.vip 与 package.tatalvpai.vip，公钥已预置

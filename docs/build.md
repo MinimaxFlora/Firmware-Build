@@ -8,7 +8,7 @@ All in `.github/workflows/build.yml` (step *Build firmware*) plus
 | Setting | Value | Notes |
 | --- | --- | --- |
 | arch / profile | `x86-64` / `generic`, `rockchip-armv8` / `friendlyarm_nanopi-r2s/r4s/r5s/r76s` | Matrix: 24.10 + 25.12 × both targets, one release per version |
-| version | detected latest 25.12.x | Exact version passed to the builder |
+| version | detected latest 24.10.x / 25.12.x | Exact version passed to the builder |
 | rootfs_partsize | `1024` MB | Raise if the package set outgrows it |
 | lan_ip | `10.0.0.1` | First-boot uci-defaults |
 | root_password | `password` | Documented default; hash-only in image |
@@ -20,7 +20,7 @@ All in `.github/workflows/build.yml` (step *Build firmware*) plus
 - `workflow_dispatch` — manual; `force: true` rebuilds/re-releases the
   current version (deletes the old release + tag first).
 - `schedule` — daily 11:00 Asia/Shanghai; no-op unless upstream shipped a
-  new 25.12.x.
+  new point release in either series.
 - `push` to `master` (docs/assets ignored) — same idempotent path, so a
   package-list change only releases with the next version unless forced.
   Use `force` after changing packages/defaults if users need it now.

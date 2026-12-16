@@ -10,7 +10,8 @@ structured like [gh-action-imagebuilder's docs](https://github.com/MinimaxFlora/
 - The firmware name is **ZeroWrt**; release tags mirror the OpenWrt version
   (`v25.12.6` = OpenWrt 25.12.6). Both series are built: latest 24.10.x
   and latest 25.12.x, one release each, each with x86-64 (generic) and
-  rockchip-armv8 (friendlyarm_nanopi-r2s/r4s/r5s/r76s) assets. Never invent a separate
+  rockchip-armv8 (friendlyarm_nanopi-r2s/r4s/r5s, plus r76s on 25.12 only)
+  assets. Never invent a separate
   version scheme.
 - `config/packages.txt` is the single source of truth for the package set.
   Every entry must exist for x86_64 / 25.12 in the official feed or the two
@@ -20,7 +21,7 @@ structured like [gh-action-imagebuilder's docs](https://github.com/MinimaxFlora/
   Changing them needs a release note.
 - Third-party packages come from `openwrt_helloworld` + `openwrt_package`.
   Fix package problems in those repositories, not by vendoring packages here.
-- Comments follow Clean Code: explain *why*, not *what*.
+- Comments follow Clean Code, in English: explain *why*, not *what*.
 - User-visible behavior changes must update all five READMEs. All READMEs
   share `assets/banner.jpg`, the ZeroWrt banner (from
   `MinimaxFlora/ZeroWrt` `docs/assets/banner.jpg`); do not generate

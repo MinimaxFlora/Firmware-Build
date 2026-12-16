@@ -29,13 +29,13 @@
 
 ---
 
-**Firmware-Build** 负责构建 **ZeroWrt** 固件：面向 x86-64 的开箱即刷 OpenWrt 镜像，全部由 GitHub Actions 基于官方 ImageBuilder 构建。每个发布 tag 与所基于的 OpenWrt 版本一一对应——`v25.12.6` 即 OpenWrt 25.12.6。
+**Firmware-Build** 负责构建 **ZeroWrt** 固件：面向 x86-64 与 rockchip（NanoPi R2S/R4S/R5S，R76S 仅 25.12）的开箱即刷 OpenWrt 镜像，全部由 GitHub Actions 基于官方 ImageBuilder 构建。每个发布 tag 与所基于的 OpenWrt 版本一一对应——`v25.12.6` 即 OpenWrt 25.12.6。
 
 ## ✨ 特性
 
 |  |  |
 | --- | --- |
-| 🔄 **自动检测版本** | 工作流每天检测 OpenWrt 25.12.x 最新小版本，有新版才构建 |
+| 🔄 **自动检测版本** | 工作流每天检测 OpenWrt 24.10.x 与 25.12.x 最新小版本，有新版才构建 |
 | 📦 **官方 ImageBuilder** | 使用 [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 基于官方 tarball 构建并校验 sha256，无 Docker、无完整源码编译 |
 | 🌐 **签名软件源** | 第三方软件包来自签名源 [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) 与 [openwrt_package](https://github.com/MinimaxFlora/openwrt_package)，共享签名公钥已预置 |
 | 🧾 **内容可验证** | `config/packages.txt` 中任一软件包不在固件 manifest 中，构建直接失败 |
@@ -43,7 +43,7 @@
 
 ## ⬇️ 下载与刷机
 
-从 [Releases](https://github.com/MinimaxFlora/Firmware-Build/releases) 下载最新镜像，先用 `sha256sums.txt` 校验，再刷入 `*-squashfs-combined.img.gz`（BIOS）或 `*-squashfs-combined-efi.img.gz`（UEFI）。
+从 [Releases](https://github.com/MinimaxFlora/Firmware-Build/releases) 下载最新镜像，先用 `sha256sums.txt` 校验，再刷入与设备对应的镜像——x86-64：`*-squashfs-combined.img.gz`（BIOS）或 `*-squashfs-combined-efi.img.gz`（UEFI）；NanoPi：与板子对应的 `rockchip-armv8-friendlyarm_nanopi-*` 镜像（R76S 仅 25.12）。
 
 ## ⚙️ 默认设置
 
@@ -53,7 +53,7 @@
 | 用户名 / 密码 | `root` / `password`——**首次登录后请立即修改** |
 | Web 服务 / 主题 | nginx + LuCI，Argon 主题 |
 | Rootfs 大小 | 1024 MB |
-| 目标平台 | x86-64，generic 配置 |
+| 目标平台 | x86-64（generic）、rockchip-armv8（NanoPi R2S/R4S/R5S；R76S 仅 25.12） |
 
 ## 📦 内置软件包
 
@@ -98,11 +98,11 @@
 
 ## 🔨 自行构建
 
-Fork 本仓库后运行 **Actions → Build ZeroWrt firmware → Run workflow**；勾选 `force` 可强制重建并重新发布当前版本。修改软件包请编辑 `config/packages.txt`——软件包必须存在于官方源或两个签名源的 x86_64 / 25.12 目录。
+Fork 本仓库后运行 **Actions → Build ZeroWrt firmware → Run workflow**；勾选 `force` 可强制重建并重新发布当前版本。修改软件包请编辑 `config/packages.txt`——软件包必须存在于官方源或两个签名源的两个系列（24.10 / 25.12）与两种架构（x86_64 / aarch64_generic）目录。
 
 ## 🧩 工作原理
 
-1. `scripts/detect-version.sh` 从 downloads.openwrt.org 解析最新 25.12.x。
+1. `scripts/detect-version.sh` 从 downloads.openwrt.org 解析最新 24.10.x 与 25.12.x。
 2. 若 release `v<版本>` 已存在，本次运行直接结束。
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 按软件包清单、LAN IP `10.0.0.1` 与默认密码（仅嵌入哈希）构建固件。
 4. `scripts/assert-manifest.sh` 断言每个预期软件包都在 manifest 中。
@@ -116,7 +116,7 @@ Agent/贡献者文档位于 [`docs/`](docs/README.md)——先读 [`docs/ai-quic
 
 **为什么没有新 release？**
 
-上游自上次构建后还没发布新的 25.12.x 小版本，每日检测会直接跳过。
+上游自上次构建后还没在任一系列发布新的小版本，每日检测会直接跳过。
 
 **能改 IP 或密码吗？**
 
@@ -124,7 +124,7 @@ Agent/贡献者文档位于 [`docs/`](docs/README.md)——先读 [`docs/ai-quic
 
 **软件包来自哪里？**
 
-官方 OpenWrt 源加两个自建签名源；域名与签名公钥已写入固件，刷机后 `apk` 可继续使用。
+官方 OpenWrt 源加两个自建签名源；域名与签名公钥已写入固件，刷机后包管理器（24.10 为 `opkg`，25.12 为 `apk`）可继续使用。
 
 ## 🙏 致谢
 

@@ -19,12 +19,13 @@ list, the build/release workflow and documentation.
 
 - Package changes go in `config/packages.txt` (one per line). A package must
   exist in the official feed or in the two self-hosted feeds
-  (`opkg.tatalvpai.vip` / `package.tatalvpai.vip`) for x86_64 / 25.12, or the
-  apk build hard-fails. Fix missing packages in the feed repositories, not here.
+  (`opkg.tatalvpai.vip` / `package.tatalvpai.vip`) for both series
+  (24.10 / 25.12) and both architectures (x86_64 / aarch64_generic), or the
+  build hard-fails. Fix missing packages in the feed repositories, not here.
 - Shell code: `bash -n`, ShellCheck and `shfmt -i 4` must pass; comments
-  explain *why*, not *what* (Clean Code).
-- User-visible changes update all five READMEs and keep each banner's text in
-  its README's language.
+  are in English and explain *why*, not *what* (Clean Code).
+- User-visible changes update all five READMEs; all share the single
+  `assets/banner.jpg`.
 - No empty commits. Batch local changes, test, push once.
 
 ## Verification

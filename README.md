@@ -29,13 +29,13 @@
 
 ---
 
-**Firmware-Build** builds the **ZeroWrt** firmware: a ready-to-flash OpenWrt image for x86-64, produced entirely by GitHub Actions from the official ImageBuilder. Every release tag mirrors the OpenWrt version it was built from — `v25.12.6` is OpenWrt 25.12.6.
+**Firmware-Build** builds the **ZeroWrt** firmware: ready-to-flash OpenWrt images for x86-64 and rockchip (NanoPi R2S/R4S/R5S, plus R76S on 25.12), produced entirely by GitHub Actions from the official ImageBuilder. Every release tag mirrors the OpenWrt version it was built from — `v25.12.6` is OpenWrt 25.12.6.
 
 ## ✨ Highlights
 
 |  |  |
 | --- | --- |
-| 🔄 **Auto version detection** | The workflow detects the latest OpenWrt 25.12.x point release daily and builds only when a new one appears |
+| 🔄 **Auto version detection** | The workflow detects the latest OpenWrt 24.10.x and 25.12.x point releases daily and builds only when a new one appears |
 | 📦 **Official ImageBuilder** | Built with [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) from the official tarball, sha256-verified — no Docker, no full source compile |
 | 🌐 **Signed package feeds** | Third-party packages come from the signed [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) and [openwrt_package](https://github.com/MinimaxFlora/openwrt_package) feeds; the shared signing key is pre-installed |
 | 🧾 **Verified contents** | The build fails unless every package in `config/packages.txt` is present in the firmware manifest |
@@ -43,7 +43,7 @@
 
 ## ⬇️ Download & flash
 
-Grab the latest image from [Releases](https://github.com/MinimaxFlora/Firmware-Build/releases), verify it against `sha256sums.txt`, then flash the `*-squashfs-combined.img.gz` (BIOS) or `*-squashfs-combined-efi.img.gz` (UEFI) image with your usual tool.
+Grab the latest image from [Releases](https://github.com/MinimaxFlora/Firmware-Build/releases), verify it against `sha256sums.txt`, then flash the image for your device — x86-64: `*-squashfs-combined.img.gz` (BIOS) or `*-squashfs-combined-efi.img.gz` (UEFI); NanoPi: the `rockchip-armv8-friendlyarm_nanopi-*` image matching your board (R76S is 25.12 only).
 
 ## ⚙️ Defaults
 
@@ -53,7 +53,7 @@ Grab the latest image from [Releases](https://github.com/MinimaxFlora/Firmware-B
 | Username / password | `root` / `password` — **change it right after first login** |
 | Web server / theme | nginx + LuCI, Argon theme |
 | Rootfs size | 1024 MB |
-| Target | x86-64, generic profile |
+| Target | x86-64 (generic), rockchip-armv8 (NanoPi R2S/R4S/R5S; R76S on 25.12 only) |
 
 ## 📦 Included packages
 
@@ -98,11 +98,11 @@ The full expected set lives in [`config/packages.txt`](config/packages.txt) and 
 
 ## 🔨 Build it yourself
 
-Fork the repository and run **Actions → Build ZeroWrt firmware → Run workflow**. Tick `force` to rebuild and re-release the current version. To change the package set, edit `config/packages.txt` — packages must exist in the official feed or the two signed feeds for x86_64 / 25.12.
+Fork the repository and run **Actions → Build ZeroWrt firmware → Run workflow**. Tick `force` to rebuild and re-release the current version. To change the package set, edit `config/packages.txt` — packages must exist in the official feed or the two signed feeds for both series (24.10 / 25.12) and both architectures (x86_64 / aarch64_generic).
 
 ## 🧩 How it works
 
-1. `scripts/detect-version.sh` resolves the latest 25.12.x release from downloads.openwrt.org.
+1. `scripts/detect-version.sh` resolves the latest 24.10.x and 25.12.x releases from downloads.openwrt.org.
 2. If release `v<version>` already exists, the run ends as a no-op.
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) builds the firmware with the package list, LAN IP `10.0.0.1` and the default password (embedded as a hash only).
 4. `scripts/assert-manifest.sh` verifies every expected package is in the manifest.
@@ -116,7 +116,7 @@ Agent/contributor docs live in [`docs/`](docs/README.md) — start with [`docs/a
 
 **Why is there no new release?**
 
-Upstream has not shipped a new 25.12.x point release since the last build; the daily check is a no-op until then.
+Upstream has not shipped a new point release in either series since the last build; the daily check is a no-op until then.
 
 **Can I change the IP or password?**
 
@@ -124,7 +124,7 @@ Yes — edit `lan_ip` / `root_password` in `.github/workflows/build.yml` in your
 
 **Where do packages come from?**
 
-Official OpenWrt feed plus the two signed self-hosted feeds; their domains and signing key are baked into the firmware so `apk` keeps working after flashing.
+Official OpenWrt feed plus the two signed self-hosted feeds; their domains and signing key are baked into the firmware so the package manager (`opkg` on 24.10, `apk` on 25.12) keeps working after flashing.
 
 ## 🙏 Acknowledgements
 
