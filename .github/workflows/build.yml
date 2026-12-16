@@ -1,0 +1,124 @@
+name: Build ZeroWrt firmware
+
+# Detects the latest OpenWrt 25.12.x release, builds the firmware with
+# gh-action-imagebuilder and publishes tag + release v<version>.
+# When that release already exists the run is a no-op (unless forced),
+# so the daily schedule only builds when upstream ships a new point release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild and re-release even if the tag already exists
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 3 * * *" # daily 11:00 Asia/Shanghai
+  push:
+    branches: [master]
+    paths-ignore:
+      - "**.md"
+      - "assets/**"
+      - "docs/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-zerowrt
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ZeroWrt (x86-64)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Detect latest OpenWrt version
+        id: detect
+        run: |
+          set -euo pipefail
+          version="$(bash scripts/detect-version.sh 25.12)"
+          echo "version=${version}" >>"$GITHUB_OUTPUT"
+          echo "Latest OpenWrt 25.12.x: ${version}"
+
+      - name: Check existing release
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v${{ steps.detect.outputs.version }}"
+          if [[ "${{ inputs.force }}" != "true" ]] && gh release view "$tag" >/dev/null 2>&1; then
+            echo "exists=true" >>"$GITHUB_OUTPUT"
+            echo "Release $tag already exists, skipping build."
+          else
+            echo "exists=false" >>"$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache ImageBuilder
+        if: steps.check.outputs.exists != 'true'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/imagebuilder
+          key: ib-x86-64-25-v1
+
+      - name: Read package list
+        if: steps.check.outputs.exists != 'true'
+        id: pkgs
+        run: |
+          set -euo pipefail
+          pkgs="$(grep -v '^#' config/packages.txt | grep -v '^$' | tr '\n' ' ')"
+          echo "packages=${pkgs}" >>"$GITHUB_OUTPUT"
+
+      - name: Build firmware
+        if: steps.check.outputs.exists != 'true'
+        id: build
+        uses: MinimaxFlora/gh-action-imagebuilder@v8.2
+        with:
+          arch: x86-64
+          version: ${{ steps.detect.outputs.version }}
+          profile: generic
+          rootfs_partsize: 1024
+          lan_ip: 10.0.0.1
+          web_server: nginx
+          theme: argon
+          root_password: password
+          packages: ${{ steps.pkgs.outputs.packages }}
+
+      - name: Assert manifest
+        if: steps.check.outputs.exists != 'true'
+        run: bash scripts/assert-manifest.sh "${{ steps.build.outputs.manifest_path }}" config/packages.txt
+
+      - name: Stage release assets
+        if: steps.check.outputs.exists != 'true'
+        id: stage
+        run: |
+          set -euo pipefail
+          version="${{ steps.detect.outputs.version }}"
+          mkdir -p dist
+          while IFS= read -r f; do
+            [[ -n "$f" ]] || continue
+            base="$(basename "$f")"
+            cp "$f" "dist/ZeroWrt-${version}-${base#openwrt-${version}-}"
+          done <<<"${{ steps.build.outputs.firmware_files }}"
+          cp "${{ steps.build.outputs.manifest_path }}" "dist/ZeroWrt-${version}-x86-64.manifest"
+          (cd dist && sha256sum ZeroWrt-* >sha256sums.txt)
+          ls -lh dist
+
+      - name: Publish release
+        if: steps.check.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${{ steps.detect.outputs.version }}"
+          bash scripts/release-notes.sh "$version" dist/sha256sums.txt >release-notes.md
+          if [[ "${{ inputs.force }}" == "true" ]]; then
+            gh release delete "v${version}" --cleanup-tag --yes || true
+          fi
+          gh release create "v${version}" dist/* \
+            --title "✨ ZeroWrt v${version} 更新内容" \
+            --notes-file release-notes.md \
+            --latest

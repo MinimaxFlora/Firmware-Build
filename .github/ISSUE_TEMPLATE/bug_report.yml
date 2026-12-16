@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a build failure or incorrect firmware behavior
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do **not** paste secrets
+        (tokens, private keys) into this form.
+  - type: input
+    id: version
+    attributes:
+      label: Firmware version
+      description: The release tag you flashed, e.g. v25.12.6
+      placeholder: v25.12.6
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where does it fail?
+      options:
+        - Build workflow
+        - Flashing / first boot
+        - Runtime (LuCI / packages / network)
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error log
+      description: The error summary, plus a link to the workflow run if it is a build failure
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?

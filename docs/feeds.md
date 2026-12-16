@@ -1,0 +1,37 @@
+# Package feeds
+
+Third-party packages come from two self-hosted, signed feeds. The builder
+sparse-clones each repository's `opkg` branch directory
+`openwrt-25.12/x86_64`, imports the `.apk` files into ImageBuilder, and bakes
+the feed URLs plus the shared signing public key into the firmware so `apk`
+keeps working after flashing.
+
+| Feed | Repository | Firmware URL |
+| --- | --- | --- |
+| helloworld | [MinimaxFlora/openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) | `https://opkg.tatalvpai.vip/openwrt-25.12/x86_64` |
+| package | [MinimaxFlora/openwrt_package](https://github.com/MinimaxFlora/openwrt_package) | `https://package.tatalvpai.vip/openwrt-25.12/x86_64` |
+
+Current split of this firmware's third-party set:
+
+- **helloworld**: `luci-app-homeproxy`, `luci-app-nikki` (+ zh-cn i18n)
+- **package**: argon theme/config, `autocore-x86`, `luci-app-mosdns`,
+  `luci-app-socat`, `luci-app-ramfree`, `luci-app-quickfile`,
+  `luci-app-diskman`, `luci-app-adguardhome` (+ zh-cn i18n)
+- **official**: base system, LuCI, nginx, ttyd, kernel modules, dnsmasq-full
+
+## Rules
+
+- A missing package is fixed in the feed repository (compile + publish),
+  never vendored here.
+- Feed domains and the signing key must stay in sync across
+  gh-action-imagebuilder, both feeds and this firmware; rotating the key
+  means rebuilding/republishing both feeds and then this firmware.
+- `autocore-x86` is a `nonshared` package: the package feed's workflow moves
+  its artifact into the collected directory. If it disappears from the feed
+  index, the manifest assertion here fails — that is intentional.
+- Check availability before adding a package:
+
+```bash
+curl -s https://package.tatalvpai.vip/openwrt-25.12/x86_64/index.json | grep -o '"luci-app-[a-z-]*"' | sort -u
+curl -s https://opkg.tatalvpai.vip/openwrt-25.12/x86_64/index.json | grep -o '"luci-app-[a-z-]*"' | sort -u
+```

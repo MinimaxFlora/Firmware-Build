@@ -1,0 +1,40 @@
+# Contributing
+
+Thanks for your interest in improving **Firmware-Build** (ZeroWrt firmware).
+
+## Before you start
+
+- Search existing [issues](https://github.com/MinimaxFlora/Firmware-Build/issues)
+  first — your bug or idea may already be tracked.
+- For bugs, include the firmware version (release tag), where it fails and the
+  error summary. **Never paste secrets** (tokens, private keys) into issues.
+- AI tools and new contributors: read [`docs/ai-quickstart.md`](docs/ai-quickstart.md) first.
+
+## Development
+
+The firmware is built by
+[gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)
+from the official OpenWrt ImageBuilder; this repository only holds the package
+list, the build/release workflow and documentation.
+
+- Package changes go in `config/packages.txt` (one per line). A package must
+  exist in the official feed or in the two self-hosted feeds
+  (`opkg.tatalvpai.vip` / `package.tatalvpai.vip`) for x86_64 / 25.12, or the
+  apk build hard-fails. Fix missing packages in the feed repositories, not here.
+- Shell code: `bash -n`, ShellCheck and `shfmt -i 4` must pass; comments
+  explain *why*, not *what* (Clean Code).
+- User-visible changes update all five READMEs and keep each banner's text in
+  its README's language.
+- No empty commits. Batch local changes, test, push once.
+
+## Verification
+
+```bash
+bash tests/run.sh
+shellcheck scripts/*.sh tests/*.sh
+shfmt -i 4 -d scripts tests
+```
+
+The QC workflow runs the same checks; the build workflow additionally asserts
+every package in `config/packages.txt` is present in the firmware manifest
+before publishing a release.

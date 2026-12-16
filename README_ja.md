@@ -1,0 +1,123 @@
+<p align="center">
+  <img src="assets/banner-ja.jpg" alt="ZeroWrt" width="100%">
+</p>
+
+<p align="center">
+  <strong>OpenWrt 25.12 · x86-64 · ZeroWrt ファームウェア自動ビルド</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml"><img alt="Build" src="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml/badge.svg"></a>
+  <a href="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml"><img alt="QC" src="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml/badge.svg"></a>
+  <a href="https://github.com/MinimaxFlora/Firmware-Build/releases"><img alt="Release" src="https://img.shields.io/github/v/release/MinimaxFlora/Firmware-Build?label=release&color=blue"></a>
+  <a href="https://github.com/MinimaxFlora/Firmware-Build/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/MinimaxFlora/Firmware-Build?label=stars&color=yellow"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <img alt="OpenWrt" src="https://img.shields.io/badge/OpenWrt-25.12-00A98F?logo=openwrt&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="README_zh.md">简体中文</a> · <a href="README_zh_TW.md">繁體中文</a> · <a href="README.md">English</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
+</p>
+
+---
+
+**Firmware-Build** は **ZeroWrt** ファームウェアをビルドします。x86-64 向けのそのまま書き込める OpenWrt イメージで、公式 ImageBuilder を使って GitHub Actions 上で全自動で生成されます。リリースタグはベースの OpenWrt バージョンと対応します（`v25.12.6` は OpenWrt 25.12.6）。
+
+## ✨ ハイライト
+
+|  |  |
+| --- | --- |
+| 🔄 **バージョン自動検出** | ワークフローが毎日 OpenWrt 25.12.x の最新版を検出し、新版があるときだけビルドします |
+| 📦 **公式 ImageBuilder** | [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) で公式 tarball から sha256 検証付きでビルド。Docker 不要、フルソースビルド不要 |
+| 🌐 **署名付きフィード** | サードパーティパッケージは署名付き [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) と [openwrt_package](https://github.com/MinimaxFlora/openwrt_package) から取得し、共有署名鍵は組み込み済み |
+| 🧾 **内容を検証** | `config/packages.txt` のパッケージが manifest に無ければビルドは失敗します |
+| 🏷️ **追跡可能なリリース** | タグとリリースは OpenWrt バージョン名で、SHA256 とパッケージ manifest を添付 |
+
+## ⬇️ ダウンロードと書き込み
+
+[Releases](https://github.com/MinimaxFlora/Firmware-Build/releases) から最新イメージを取得し、`sha256sums.txt` で検証してから `*-squashfs-combined.img.gz`（BIOS）または `*-squashfs-combined-efi.img.gz`（UEFI）を書き込んでください。
+
+## ⚙️ デフォルト設定
+
+|  |  |
+| --- | --- |
+| 管理アドレス | `10.0.0.1` |
+| ユーザー名 / パスワード | `root` / `password` — **初回ログイン後すぐに変更してください** |
+| Web サーバー / テーマ | nginx + LuCI、Argon テーマ |
+| Rootfs サイズ | 1024 MB |
+| ターゲット | x86-64、generic プロファイル |
+
+## 📦 同梱パッケージ
+
+完全なリストは [`config/packages.txt`](config/packages.txt) にあり、毎回のビルドで manifest と照合されます：
+
+- `dnsmasq-full`
+- `luci-compat`
+- `ip-full`
+- `kmod-tun`
+- `kmod-inet-diag`
+- `kmod-nft-tproxy`
+- `kmod-nft-socket`
+- `luci-app-ttyd`
+- `luci-i18n-ttyd-zh-cn`
+- `luci-i18n-base-zh-cn`
+- `luci-i18n-firewall-zh-cn`
+- `openssh-sftp-server`
+- `apk-openssl`
+- `libustream-openssl`
+- `luci-i18n-package-manager-zh-cn`
+- `luci-nginx`
+- `luci-theme-argon`
+- `luci-app-argon-config`
+- `luci-i18n-argon-config-zh-cn`
+- `autocore-x86`
+- `luci-app-homeproxy`
+- `luci-app-nikki`
+- `luci-app-mosdns`
+- `luci-app-socat`
+- `luci-app-ramfree`
+- `luci-app-quickfile`
+- `luci-app-diskman`
+- `luci-app-adguardhome`
+- `luci-i18n-homeproxy-zh-cn`
+- `luci-i18n-nikki-zh-cn`
+- `luci-i18n-mosdns-zh-cn`
+- `luci-i18n-socat-zh-cn`
+- `luci-i18n-ramfree-zh-cn`
+- `luci-i18n-quickfile-zh-cn`
+- `luci-i18n-diskman-zh-cn`
+- `luci-i18n-adguardhome-zh-cn`
+
+## 🔨 自分でビルド
+
+リポジトリを fork して **Actions → Build ZeroWrt firmware → Run workflow** を実行してください。`force` を付けると現行版を再ビルドして再公開します。パッケージ変更は `config/packages.txt` を編集します（公式フィードか署名付きフィードの x86_64 / 25.12 に存在する必要があります）。
+
+## 🧩 仕組み
+
+1. `scripts/detect-version.sh` が downloads.openwrt.org から最新 25.12.x を解決します。
+2. release `v<バージョン>` が既にあれば、そのまま終了します。
+3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) がパッケージリスト、LAN IP `10.0.0.1`、デフォルトパスワード（ハッシュのみ埋め込み）でビルドします。
+4. `scripts/assert-manifest.sh` が全パッケージの存在を検証します。
+5. イメージを `ZeroWrt-<バージョン>-…` に改名し、チェックサム付きで tag + release `v<バージョン>` として公開します。
+
+## ❓ よくある質問
+
+**新しいリリースが無いのはなぜ？**
+
+上流が新しい 25.12.x をまだ出していないため、毎日のチェックはスキップされます。
+
+**IP やパスワードは変更できますか？**
+
+fork の `.github/workflows/build.yml` の `lan_ip` / `root_password` を編集するか、書き込み後にルーターで変更してください。
+
+**パッケージの入手先は？**
+
+公式 OpenWrt フィードと自前の署名付きフィード2つです。ドメインと署名鍵はファームウェアに組み込まれ、書き込み後も `apk` が使えます。
+
+## 🙏 謝辞
+
+[OpenWrt](https://openwrt.org)、[gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)、上記フィードの上に構築されています。上流の作者の皆様に感謝します。
+
+## 📄 ライセンス
+
+[MIT](LICENSE)

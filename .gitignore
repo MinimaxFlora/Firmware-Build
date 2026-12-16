@@ -1,0 +1,5 @@
+dist/
+.imagebuilder/
+*.img.gz
+*.manifest
+release-notes.md

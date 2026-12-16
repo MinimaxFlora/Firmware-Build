@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Usage: assert-manifest.sh <manifest> [packages.txt]
+# Fails when any package from the list is missing from the manifest, so a
+# silently dropped package can never ship in a release.
+manifest="${1:?manifest path required}"
+list="${2:-config/packages.txt}"
+[[ -f "${manifest}" ]] || {
+    echo "::error::manifest not found: ${manifest}"
+    exit 1
+}
+[[ -f "${list}" ]] || {
+    echo "::error::package list not found: ${list}"
+    exit 1
+}
+
+missing=0
+while IFS= read -r pkg; do
+    [[ -z "${pkg}" || "${pkg}" == \#* ]] && continue
+    if ! grep -q "^${pkg} " "${manifest}"; then
+        echo "::error::manifest is missing package: ${pkg}"
+        missing=1
+    fi
+done <"${list}"
+
+# dnsmasq-full replaces dnsmasq; both present means the swap broke.
+if grep -q '^dnsmasq ' "${manifest}"; then
+    echo "::error::dnsmasq and dnsmasq-full coexist in manifest"
+    missing=1
+fi
+((missing == 0)) || exit 1
+echo "manifest assertion passed ($(wc -l <"${manifest}") packages in firmware)"

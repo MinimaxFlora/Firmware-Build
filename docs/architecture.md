@@ -1,0 +1,42 @@
+# Architecture
+
+## Overview
+
+Firmware-Build is a thin, declarative layer over
+[gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder):
+this repository declares *what* the ZeroWrt firmware contains
+(`config/packages.txt`, defaults in the workflow), the action knows *how* to
+build it (official ImageBuilder, feed import, first-boot provisioning).
+
+```
+GitHub Actions (build.yml)
+  ├─ scripts/detect-version.sh ──► downloads.openwrt.org (.versions.json → listing fallback)
+  ├─ gh release view v<version> ──► exists? stop (idempotent daily schedule)
+  ├─ config/packages.txt ──► package list
+  ├─ MinimaxFlora/gh-action-imagebuilder@v8.2
+  │     ├─ official ImageBuilder tarball (sha256-verified, cached)
+  │     ├─ sparse-clone openwrt_helloworld + openwrt_package opkg branches
+  │     ├─ first-boot defaults: LAN 10.0.0.1, root password hash, nginx, feeds + key
+  │     └─ make image PROFILE=generic
+  ├─ scripts/assert-manifest.sh ──► every expected package present?
+  └─ gh release create v<version> ──► ZeroWrt-<version>-*.img.gz + manifest + sha256sums
+```
+
+## Design decisions
+
+- **Version detection, not pinning.** Point releases (25.12.6 → 25.12.7) need
+  no commit here; the daily schedule picks them up. The series (25.12) is
+  pinned in the workflow because the package set targets apk and the feeds'
+  `openwrt-25.12` directories.
+- **Idempotent release.** The existence check runs before the expensive
+  build, so schedule/push triggers are cheap no-ops when nothing changed.
+  `force` is the explicit escape hatch for rebuilding the same version.
+- **Assertion over trust.** ImageBuilder/apk can silently skip or fail in
+  ways that still produce an image; the manifest assertion turns "package
+  missing" into a red build instead of a broken router.
+- **Asset renaming.** Upstream names (`openwrt-25.12.6-x86-64-…`) become
+  `ZeroWrt-25.12.6-x86-64-…` so downloads are unambiguous; the manifest and
+  `sha256sums.txt` travel with the images.
+- **Pinned builder.** `gh-action-imagebuilder@v8.2` is pinned so a builder
+  change cannot silently alter the firmware; bump deliberately (Dependabot
+  proposes it weekly).

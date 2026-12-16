@@ -1,0 +1,123 @@
+<p align="center">
+  <img src="assets/banner-zh.jpg" alt="ZeroWrt" width="100%">
+</p>
+
+<p align="center">
+  <strong>OpenWrt 25.12 · x86-64 · ZeroWrt 固件自动构建</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml"><img alt="Build" src="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/build.yml/badge.svg"></a>
+  <a href="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml"><img alt="QC" src="https://github.com/MinimaxFlora/Firmware-Build/actions/workflows/qc.yml/badge.svg"></a>
+  <a href="https://github.com/MinimaxFlora/Firmware-Build/releases"><img alt="Release" src="https://img.shields.io/github/v/release/MinimaxFlora/Firmware-Build?label=release&color=blue"></a>
+  <a href="https://github.com/MinimaxFlora/Firmware-Build/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/MinimaxFlora/Firmware-Build?label=stars&color=yellow"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <img alt="OpenWrt" src="https://img.shields.io/badge/OpenWrt-25.12-00A98F?logo=openwrt&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="README_zh.md">简体中文</a> · <a href="README_zh_TW.md">繁體中文</a> · <a href="README.md">English</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
+</p>
+
+---
+
+**Firmware-Build** 负责构建 **ZeroWrt** 固件：面向 x86-64 的开箱即刷 OpenWrt 镜像，全部由 GitHub Actions 基于官方 ImageBuilder 构建。每个发布 tag 与所基于的 OpenWrt 版本一一对应——`v25.12.6` 即 OpenWrt 25.12.6。
+
+## ✨ 特性
+
+|  |  |
+| --- | --- |
+| 🔄 **自动检测版本** | 工作流每天检测 OpenWrt 25.12.x 最新小版本，有新版才构建 |
+| 📦 **官方 ImageBuilder** | 使用 [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 基于官方 tarball 构建并校验 sha256，无 Docker、无完整源码编译 |
+| 🌐 **签名软件源** | 第三方软件包来自签名源 [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) 与 [openwrt_package](https://github.com/MinimaxFlora/openwrt_package)，共享签名公钥已预置 |
+| 🧾 **内容可验证** | `config/packages.txt` 中任一软件包不在固件 manifest 中，构建直接失败 |
+| 🏷️ **发布可追溯** | tag 与 release 按 OpenWrt 版本命名，附 SHA256 校验与完整软件包清单 |
+
+## ⬇️ 下载与刷机
+
+从 [Releases](https://github.com/MinimaxFlora/Firmware-Build/releases) 下载最新镜像，先用 `sha256sums.txt` 校验，再刷入 `*-squashfs-combined.img.gz`（BIOS）或 `*-squashfs-combined-efi.img.gz`（UEFI）。
+
+## ⚙️ 默认设置
+
+|  |  |
+| --- | --- |
+| 管理地址 | `10.0.0.1` |
+| 用户名 / 密码 | `root` / `password`——**首次登录后请立即修改** |
+| Web 服务 / 主题 | nginx + LuCI，Argon 主题 |
+| Rootfs 大小 | 1024 MB |
+| 目标平台 | x86-64，generic 配置 |
+
+## 📦 内置软件包
+
+完整清单在 [`config/packages.txt`](config/packages.txt)，每次构建都会与 manifest 逐项断言：
+
+- `dnsmasq-full`
+- `luci-compat`
+- `ip-full`
+- `kmod-tun`
+- `kmod-inet-diag`
+- `kmod-nft-tproxy`
+- `kmod-nft-socket`
+- `luci-app-ttyd`
+- `luci-i18n-ttyd-zh-cn`
+- `luci-i18n-base-zh-cn`
+- `luci-i18n-firewall-zh-cn`
+- `openssh-sftp-server`
+- `apk-openssl`
+- `libustream-openssl`
+- `luci-i18n-package-manager-zh-cn`
+- `luci-nginx`
+- `luci-theme-argon`
+- `luci-app-argon-config`
+- `luci-i18n-argon-config-zh-cn`
+- `autocore-x86`
+- `luci-app-homeproxy`
+- `luci-app-nikki`
+- `luci-app-mosdns`
+- `luci-app-socat`
+- `luci-app-ramfree`
+- `luci-app-quickfile`
+- `luci-app-diskman`
+- `luci-app-adguardhome`
+- `luci-i18n-homeproxy-zh-cn`
+- `luci-i18n-nikki-zh-cn`
+- `luci-i18n-mosdns-zh-cn`
+- `luci-i18n-socat-zh-cn`
+- `luci-i18n-ramfree-zh-cn`
+- `luci-i18n-quickfile-zh-cn`
+- `luci-i18n-diskman-zh-cn`
+- `luci-i18n-adguardhome-zh-cn`
+
+## 🔨 自行构建
+
+Fork 本仓库后运行 **Actions → Build ZeroWrt firmware → Run workflow**；勾选 `force` 可强制重建并重新发布当前版本。修改软件包请编辑 `config/packages.txt`——软件包必须存在于官方源或两个签名源的 x86_64 / 25.12 目录。
+
+## 🧩 工作原理
+
+1. `scripts/detect-version.sh` 从 downloads.openwrt.org 解析最新 25.12.x。
+2. 若 release `v<版本>` 已存在，本次运行直接结束。
+3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 按软件包清单、LAN IP `10.0.0.1` 与默认密码（仅嵌入哈希）构建固件。
+4. `scripts/assert-manifest.sh` 断言每个预期软件包都在 manifest 中。
+5. 镜像重命名为 `ZeroWrt-<版本>-…`，生成校验后以 tag + release `v<版本>` 发布。
+
+## ❓ 常见问题
+
+**为什么没有新 release？**
+
+上游自上次构建后还没发布新的 25.12.x 小版本，每日检测会直接跳过。
+
+**能改 IP 或密码吗？**
+
+可以——在 fork 中改 `.github/workflows/build.yml` 的 `lan_ip` / `root_password`，或刷机后在路由器上修改。
+
+**软件包来自哪里？**
+
+官方 OpenWrt 源加两个自建签名源；域名与签名公钥已写入固件，刷机后 `apk` 可继续使用。
+
+## 🙏 致谢
+
+基于 [OpenWrt](https://openwrt.org)、[gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 与上述软件源构建，感谢所有上游作者。
+
+## 📄 许可证
+
+[MIT](LICENSE)
