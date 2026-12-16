@@ -1,7 +1,7 @@
 name: Build ZeroWrt firmware
 
 # Detects the latest OpenWrt 24.10.x and 25.12.x releases, builds x86-64
-# and rockchip (NanoPi R2S/R4S/R5S/R76S) firmware for each with gh-action-imagebuilder,
+# and rockchip (NanoPi R2S/R4S/R5S, plus R76S on 25.12) firmware with gh-action-imagebuilder,
 # and publishes one tag + release per version: v<24.10.x> and v<25.12.x>.
 # When a release already exists its builds are skipped (unless forced),
 # so the daily schedule only builds when upstream ships a new point release.
@@ -53,10 +53,6 @@ jobs:
             arch: rockchip-armv8
             profile: friendlyarm_nanopi-r5s
             label: rockchip-r5s
-          - series: "24.10"
-            arch: rockchip-armv8
-            profile: friendlyarm_nanopi-r76s
-            label: rockchip-r76s
           - series: "25.12"
             arch: x86-64
             profile: generic
