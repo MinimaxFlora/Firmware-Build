@@ -117,7 +117,7 @@ jobs:
       - name: Build firmware
         if: steps.check.outputs.exists != 'true'
         id: build
-        uses: MinimaxFlora/gh-action-imagebuilder@v8.2
+        uses: MinimaxFlora/gh-action-imagebuilder@v8.3
         with:
           arch: ${{ matrix.arch }}
           version: ${{ steps.detect.outputs.version }}
