@@ -18,7 +18,8 @@ list="${2:-config/packages.txt}"
 missing=0
 while IFS= read -r pkg; do
     [[ -z "${pkg}" || "${pkg}" == \#* ]] && continue
-    if ! grep -q "^${pkg} " "${manifest}"; then
+    # ABI-suffixed names (libustream-openssl20201210) count as present.
+    if ! grep -qE "^${pkg}([0-9]+)? " "${manifest}"; then
         echo "::error::manifest is missing package: ${pkg}"
         missing=1
     fi
