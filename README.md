@@ -87,6 +87,7 @@ The full expected set lives in [`config/packages.txt`](config/packages.txt) and 
 - `luci-app-quickfile`
 - `luci-app-diskman`
 - `luci-app-adguardhome`
+- `luci-app-nlbwmon`
 - `luci-i18n-homeproxy-zh-cn`
 - `luci-i18n-nikki-zh-cn`
 - `luci-i18n-mosdns-zh-cn`
@@ -95,6 +96,7 @@ The full expected set lives in [`config/packages.txt`](config/packages.txt) and 
 - `luci-i18n-quickfile-zh-cn`
 - `luci-i18n-diskman-zh-cn`
 - `luci-i18n-adguardhome-zh-cn`
+- `luci-i18n-nlbwmon-zh-cn`
 
 ## 🔨 Build it yourself
 
