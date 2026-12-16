@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Usage: assert-manifest.sh <manifest> [packages.txt]
+# Usage: assert-manifest.sh <manifest> [package-list]
 # Fails when any package from the list is missing from the manifest, so a
 # silently dropped package can never ship in a release.
 manifest="${1:?manifest path required}"
-list="${2:-config/packages.txt}"
+list="${2:-config/x86_64.config}"
 [[ -f "${manifest}" ]] || {
     echo "::error::manifest not found: ${manifest}"
     exit 1
@@ -17,10 +17,17 @@ list="${2:-config/packages.txt}"
 
 missing=0
 while IFS= read -r pkg; do
-    [[ -z "${pkg}" || "${pkg}" == \#* ]] && continue
+    [[ -z "${pkg}" || "${pkg}" == \#* || "${pkg}" == -* ]] && continue
     # ABI-suffixed names (libustream-openssl20201210) count as present.
-    if ! grep -qE "^${pkg}([0-9]+)? " "${manifest}"; then
+    if ! grep -qE "^${pkg}([0-9]{6,})? " "${manifest}"; then
         echo "::error::manifest is missing package: ${pkg}"
+        missing=1
+    fi
+done <"${list}"
+
+while IFS= read -r pkg; do
+    if [[ "${pkg}" == -* ]] && grep -qE "^${pkg#-}([0-9]{6,})? " "${manifest}"; then
+        echo "::error::excluded package present in manifest: ${pkg#-}"
         missing=1
     fi
 done <"${list}"

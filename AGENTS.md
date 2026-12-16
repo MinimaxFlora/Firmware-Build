@@ -13,7 +13,7 @@ structured like [gh-action-imagebuilder's docs](https://github.com/MinimaxFlora/
   rockchip-armv8 (friendlyarm_nanopi-r2s/r4s/r5s, plus r76s on 25.12 only)
   assets. Never invent a separate
   version scheme.
-- `config/packages.txt` is the single source of truth for the package set.
+- `config/x86_64.config` / `config/rockchip.config` is the single source of truth for the package set.
   Every entry must exist for x86_64 / 25.12 in the official feed or the two
   signed feeds, and the manifest assertion must stay green.
 - Defaults are a public contract: LAN `10.0.0.1`, root password `password`

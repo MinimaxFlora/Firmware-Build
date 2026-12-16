@@ -38,7 +38,7 @@
 | 🔄 **自動偵測版本** | 工作流程每天偵測 OpenWrt 24.10.x 與 25.12.x 最新小版本，有新版才建置 |
 | 📦 **官方 ImageBuilder** | 使用 [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 基於官方 tarball 建置並校驗 sha256，無 Docker、無完整原始碼編譯 |
 | 🌐 **簽名軟體源** | 第三方軟體包來自簽名源 [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) 與 [openwrt_package](https://github.com/MinimaxFlora/openwrt_package)，共享簽名公鑰已預置 |
-| 🧾 **內容可驗證** | `config/packages.txt` 中任一軟體包不在韌體 manifest 中，建置直接失敗 |
+| 🧾 **內容可驗證** | `config/x86_64.config` / `config/rockchip.config` 中任一軟體包不在韌體 manifest 中，建置直接失敗 |
 | 🏷️ **發布可追溯** | tag 與 release 按 OpenWrt 版本命名，附 SHA256 校驗與完整軟體包清單 |
 
 ## ⬇️ 下載與刷機
@@ -57,7 +57,7 @@
 
 ## 📦 內建軟體包
 
-完整清單在 [`config/packages.txt`](config/packages.txt)，每次建置都會與 manifest 逐項斷言：
+完整清單在 [`config/x86_64.config`](config/x86_64.config) / [`config/rockchip.config`](config/rockchip.config)，每次建置都會與 manifest 逐項斷言：
 
 - `dnsmasq-full`
 - `luci-compat`
@@ -88,6 +88,23 @@
 - `luci-app-diskman`
 - `luci-app-adguardhome`
 - `luci-app-nlbwmon`
+- `luci-app-ddns`
+- `luci-app-natmap`
+- `luci-app-samba4`
+- `luci-app-upnp`
+- `luci-app-watchcat`
+- `luci-app-wol`
+- `luci-app-frpc`
+- `luci-app-eqos`
+- `luci-app-netspeedtest`
+- `speedtest-cli`
+- `kmod-tcp-bbr3`
+- `luci-app-commands`
+- `ddns-scripts`
+- `ddns-scripts-services`
+- `ddns-scripts-cloudflare`
+- `ddns-scripts-dnspod`
+- `ddns-scripts-aliyun`
 - `luci-i18n-homeproxy-zh-cn`
 - `luci-i18n-nikki-zh-cn`
 - `luci-i18n-mosdns-zh-cn`
@@ -97,10 +114,20 @@
 - `luci-i18n-diskman-zh-cn`
 - `luci-i18n-adguardhome-zh-cn`
 - `luci-i18n-nlbwmon-zh-cn`
+- `luci-i18n-ddns-zh-cn`
+- `luci-i18n-natmap-zh-cn`
+- `luci-i18n-samba4-zh-cn`
+- `luci-i18n-upnp-zh-cn`
+- `luci-i18n-watchcat-zh-cn`
+- `luci-i18n-wol-zh-cn`
+- `luci-i18n-frpc-zh-cn`
+- `luci-i18n-eqos-zh-cn`
+- `luci-i18n-netspeedtest-zh-cn`
+- `luci-i18n-commands-zh-cn`
 
 ## 🔨 自行建置
 
-Fork 本倉庫後執行 **Actions → Build ZeroWrt firmware → Run workflow**；勾選 `force` 可強制重建並重新發布目前版本。修改軟體包請編輯 `config/packages.txt`——軟體包必須存在於官方源或兩個簽名源的兩個系列（24.10 / 25.12）與兩種架構（x86_64 / aarch64_generic）目錄。
+Fork 本倉庫後執行 **Actions → Build ZeroWrt firmware → Run workflow**；勾選 `force` 可強制重建並重新發布目前版本。修改軟體包請編輯 `config/x86_64.config` / `config/rockchip.config`——軟體包必須存在於官方源或兩個簽名源的兩個系列（24.10 / 25.12）與兩種架構（x86_64 / aarch64_generic）目錄。
 
 ## 🧩 運作方式
 

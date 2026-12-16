@@ -38,7 +38,7 @@
 | 🔄 **Auto version detection** | The workflow detects the latest OpenWrt 24.10.x and 25.12.x point releases daily and builds only when a new one appears |
 | 📦 **Official ImageBuilder** | Built with [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) from the official tarball, sha256-verified — no Docker, no full source compile |
 | 🌐 **Signed package feeds** | Third-party packages come from the signed [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) and [openwrt_package](https://github.com/MinimaxFlora/openwrt_package) feeds; the shared signing key is pre-installed |
-| 🧾 **Verified contents** | The build fails unless every package in `config/packages.txt` is present in the firmware manifest |
+| 🧾 **Verified contents** | The build fails unless every package in `config/x86_64.config` / `config/rockchip.config` is present in the firmware manifest |
 | 🏷️ **Traceable releases** | Tag and release are named after the OpenWrt version, with SHA256 sums and the full package manifest attached |
 
 ## ⬇️ Download & flash
@@ -57,7 +57,7 @@ Grab the latest image from [Releases](https://github.com/MinimaxFlora/Firmware-B
 
 ## 📦 Included packages
 
-The full expected set lives in [`config/packages.txt`](config/packages.txt) and is asserted against the manifest on every build:
+The full expected set lives in [`config/x86_64.config`](config/x86_64.config) / [`config/rockchip.config`](config/rockchip.config) and is asserted against the manifest on every build:
 
 - `dnsmasq-full`
 - `luci-compat`
@@ -88,6 +88,23 @@ The full expected set lives in [`config/packages.txt`](config/packages.txt) and 
 - `luci-app-diskman`
 - `luci-app-adguardhome`
 - `luci-app-nlbwmon`
+- `luci-app-ddns`
+- `luci-app-natmap`
+- `luci-app-samba4`
+- `luci-app-upnp`
+- `luci-app-watchcat`
+- `luci-app-wol`
+- `luci-app-frpc`
+- `luci-app-eqos`
+- `luci-app-netspeedtest`
+- `speedtest-cli`
+- `kmod-tcp-bbr3`
+- `luci-app-commands`
+- `ddns-scripts`
+- `ddns-scripts-services`
+- `ddns-scripts-cloudflare`
+- `ddns-scripts-dnspod`
+- `ddns-scripts-aliyun`
 - `luci-i18n-homeproxy-zh-cn`
 - `luci-i18n-nikki-zh-cn`
 - `luci-i18n-mosdns-zh-cn`
@@ -97,10 +114,20 @@ The full expected set lives in [`config/packages.txt`](config/packages.txt) and 
 - `luci-i18n-diskman-zh-cn`
 - `luci-i18n-adguardhome-zh-cn`
 - `luci-i18n-nlbwmon-zh-cn`
+- `luci-i18n-ddns-zh-cn`
+- `luci-i18n-natmap-zh-cn`
+- `luci-i18n-samba4-zh-cn`
+- `luci-i18n-upnp-zh-cn`
+- `luci-i18n-watchcat-zh-cn`
+- `luci-i18n-wol-zh-cn`
+- `luci-i18n-frpc-zh-cn`
+- `luci-i18n-eqos-zh-cn`
+- `luci-i18n-netspeedtest-zh-cn`
+- `luci-i18n-commands-zh-cn`
 
 ## 🔨 Build it yourself
 
-Fork the repository and run **Actions → Build ZeroWrt firmware → Run workflow**. Tick `force` to rebuild and re-release the current version. To change the package set, edit `config/packages.txt` — packages must exist in the official feed or the two signed feeds for both series (24.10 / 25.12) and both architectures (x86_64 / aarch64_generic).
+Fork the repository and run **Actions → Build ZeroWrt firmware → Run workflow**. Tick `force` to rebuild and re-release the current version. To change the package set, edit `config/x86_64.config` / `config/rockchip.config` — packages must exist in the official feed or the two signed feeds for both series (24.10 / 25.12) and both architectures (x86_64 / aarch64_generic).
 
 ## 🧩 How it works
 

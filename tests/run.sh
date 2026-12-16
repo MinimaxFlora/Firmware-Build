@@ -19,18 +19,18 @@ check() { # name, expected-exit, command...
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
 
-grep -Ev '^(#|$)' config/packages.txt | sed 's/$/ 1.0-r1/' >"${tmp}/full.manifest"
+grep -Ev '^(#|-|$)' config/x86_64.config | sed 's/$/ 1.0-r1/' >"${tmp}/full.manifest"
 check "assert-manifest accepts complete manifest" 0 \
-    bash scripts/assert-manifest.sh "${tmp}/full.manifest" config/packages.txt
+    bash scripts/assert-manifest.sh "${tmp}/full.manifest" config/x86_64.config
 grep -v '^luci-app-nikki ' "${tmp}/full.manifest" >"${tmp}/missing.manifest"
 check "assert-manifest rejects missing package" 1 \
-    bash scripts/assert-manifest.sh "${tmp}/missing.manifest" config/packages.txt
+    bash scripts/assert-manifest.sh "${tmp}/missing.manifest" config/x86_64.config
 {
     cat "${tmp}/full.manifest"
     echo "dnsmasq 2.90-r1"
 } >"${tmp}/both.manifest"
 check "assert-manifest rejects dnsmasq coexistence" 1 \
-    bash scripts/assert-manifest.sh "${tmp}/both.manifest" config/packages.txt
+    bash scripts/assert-manifest.sh "${tmp}/both.manifest" config/x86_64.config
 
 echo "abc123  zerowrt-25.12.6-x86-64-generic-squashfs-combined.img.gz" >"${tmp}/sums"
 notes="$(bash scripts/release-notes.sh 25.12.6 "${tmp}/sums")"
@@ -43,7 +43,11 @@ for needle in "ZeroWrt v25.12.6" "10.0.0.1" "abc123"; do
     fi
 done
 
-dupes="$(grep -Ev '^(#|$)' config/packages.txt | sort | uniq -d)"
+dupes="$(cat config/x86_64.config config/rockchip.config | grep -Ev '^(#|$)' | sort | uniq -d | grep -v . || true)"
+for list in config/x86_64.config config/rockchip.config; do
+    d="$(grep -Ev '^(#|$)' "${list}" | sort | uniq -d)"
+    [[ -z "${d}" ]] || dupes="${dupes} ${list}:${d}"
+done
 if [[ -z "${dupes}" ]]; then
     echo "ok - package list has no duplicates"
 else

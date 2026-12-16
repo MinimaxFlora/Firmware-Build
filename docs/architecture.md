@@ -5,14 +5,14 @@
 Firmware-Build is a thin, declarative layer over
 [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder):
 this repository declares *what* the ZeroWrt firmware contains
-(`config/packages.txt`, defaults in the workflow), the action knows *how* to
+(`config/x86_64.config` / `config/rockchip.config`, defaults in the workflow), the action knows *how* to
 build it (official ImageBuilder, feed import, first-boot provisioning).
 
 ```
 GitHub Actions (build.yml)
   ├─ scripts/detect-version.sh ──► downloads.openwrt.org (.versions.json → listing fallback)
   ├─ gh release view v<version> ──► exists? stop (idempotent daily schedule)
-  ├─ config/packages.txt ──► scripts/packages-for.sh (per series/arch set)
+  ├─ config/x86_64.config ──► scripts/packages-for.sh (per series/arch set)
   ├─ MinimaxFlora/gh-action-imagebuilder@v8.3
   │     ├─ official ImageBuilder tarball (sha256-verified, cached)
   │     ├─ sparse-clone openwrt_helloworld + openwrt_package opkg branches
