@@ -7,7 +7,7 @@ All in `.github/workflows/build.yml` (step *Build firmware*) plus
 
 | Setting | Value | Notes |
 | --- | --- | --- |
-| arch / profile | `x86-64` / `generic`, `rockchip-armv8` / `friendlyarm_nanopi-r4s` | Matrix: 24.10 + 25.12 × both targets, one release per version |
+| arch / profile | `x86-64` / `generic`, `rockchip-armv8` / `friendlyarm_nanopi-r2s/r4s/r5s/r76s` | Matrix: 24.10 + 25.12 × both targets, one release per version |
 | version | detected latest 25.12.x | Exact version passed to the builder |
 | rootfs_partsize | `1024` MB | Raise if the package set outgrows it |
 | lan_ip | `10.0.0.1` | First-boot uci-defaults |

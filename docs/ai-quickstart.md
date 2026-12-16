@@ -6,7 +6,7 @@
 ## 1. What this is
 
 **Firmware-Build** builds the **ZeroWrt** firmware: a ready-to-flash OpenWrt
-images for **x86-64 (generic)** and **rockchip-armv8 (NanoPi R4S)**, produced by GitHub Actions from the
+images for **x86-64 (generic)** and **rockchip-armv8 (NanoPi R2S/R4S/R5S/R76S)**, produced by GitHub Actions from the
 official ImageBuilder via
 [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)
 (pinned `@v8.2`). No Docker, no full source compile.

@@ -10,7 +10,7 @@
   on the release page.
 - One release per version: `v<24.10.x>` and `v<25.12.x>` (25.12 marked Latest).
 - Assets per release: x86-64 `ZeroWrt-<version>-x86-64-generic-squashfs-combined.img.gz` +
-  `…-combined-efi.img.gz`, rockchip `ZeroWrt-<version>-rockchip-armv8-friendlyarm_nanopi-r4s-…`,
+  `…-combined-efi.img.gz`, rockchip `ZeroWrt-<version>-rockchip-armv8-friendlyarm_nanopi-r2s/r4s/r5s/r76s-…`,
   both targets' `.manifest` files,
   `sha256sums.txt`.
 
