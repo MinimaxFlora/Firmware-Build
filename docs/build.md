@@ -3,7 +3,7 @@
 ## Inputs that define the firmware
 
 All in `.github/workflows/build.yml` (step *Build firmware*) plus
-`config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip`:
+`config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`:
 
 | Setting | Value | Notes |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ All in `.github/workflows/build.yml` (step *Build firmware*) plus
 | lan_ip | `10.0.0.1` | First-boot uci-defaults |
 | root_password | `password` | Documented default; hash-only in image |
 | web_server / theme | `nginx` / `argon` | QuickFile requires nginx anyway |
-| packages | `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip` | common + per-arch packages, asserted in manifest |
+| packages | `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` | common + per-arch packages, asserted in manifest |
 
 ## Triggers
 
@@ -45,6 +45,6 @@ the same `INPUT_*` environment, but the build workflow is the reference.
    `https://package.tatalvpai.vip/openwrt-25.12/x86_64/index.json` /
    `https://opkg.tatalvpai.vip/openwrt-25.12/x86_64/index.json`).
 2. Add it (and its `luci-i18n-*-zh-cn` if it has one) to
-   `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip`, keeping duplicates out (`tests/run.sh` checks).
+   `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`, keeping duplicates out (`tests/run.sh` checks).
 3. Update the package list in all five READMEs.
 4. Push once; dispatch with `force` if the current release must include it.

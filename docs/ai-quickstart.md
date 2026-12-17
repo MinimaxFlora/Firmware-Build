@@ -24,7 +24,7 @@ official ImageBuilder via
 ```
 detect latest 24.10.x + 25.12.x (scripts/detect-version.sh <series>)
 → release v<version> already exists? stop (unless force)
-→ read config/packages.x86_64
+→ read config/25-config-musl-x86_64
 → gh-action-imagebuilder builds firmware (official IB + two signed feeds)
 → assert every package in manifest (scripts/assert-manifest.sh)
 → rename assets zerowrt-<version>-…, sha256sums, manifest attached
@@ -37,7 +37,7 @@ Details: [`architecture.md`](architecture.md), [`release.md`](release.md).
 
 | Path | Role |
 | --- | --- |
-| `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip` | Single source of truth for the package set (common + per-arch packages) |
+| `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` | Single source of truth for the package set (common + per-arch packages) |
 | `.github/workflows/build.yml` | Detect → build → assert → release |
 | `.github/workflows/qc.yml` | ShellCheck / shfmt / YAML / unit tests |
 | `.github/workflows/cleanup-runs.yml` | Weekly pruning of old workflow runs |
@@ -83,7 +83,7 @@ Full firmware verification is the build workflow itself; see
 
 | Symptom | Owner |
 | --- | --- |
-| Package not found / unselectable | Feed repos or `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip` — see [`feeds.md`](feeds.md) |
+| Package not found / unselectable | Feed repos or `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` — see [`feeds.md`](feeds.md) |
 | ImageBuilder download / GetABISuffix / mkndx | gh-action-imagebuilder |
 | No new release | Upstream has no new point release yet — see [`release.md`](release.md) |
 | Manifest assertion failure | Package dropped during build; do not weaken the assertion |

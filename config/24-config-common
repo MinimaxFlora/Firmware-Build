@@ -1,0 +1,56 @@
+# OpenWrt 24.10 shared ZeroWrt packages, one per line; '-' excludes a default package.
+# Packages the gh-action-imagebuilder action adds by default (dnsmasq-full,
+# luci-compat, ip-full, kmod-tun/inet-diag/nft-*, ttyd, base/firewall zh-cn,
+# openssh-sftp-server, apk/openssl on 25.x, luci-nginx via web_server: nginx,
+# Argon via theme: argon, autocore per arch) are not repeated here.
+
+# Proxy & DNS
+luci-app-homeproxy
+luci-app-nikki
+luci-app-mosdns
+luci-app-adguardhome
+
+# Network & Services
+luci-app-ddns
+ddns-scripts
+ddns-scripts-services
+ddns-scripts-cloudflare
+ddns-scripts-dnspod
+luci-app-natmap
+luci-app-samba4
+luci-app-upnp
+luci-app-watchcat
+luci-app-wol
+luci-app-frpc
+luci-app-eqos
+luci-app-socat
+
+# System & Files
+luci-app-ramfree
+luci-app-quickfile
+luci-app-diskman
+luci-app-nlbwmon
+luci-app-netspeedtest
+luci-app-commands
+speedtest-cli
+
+# Translations
+luci-i18n-homeproxy-zh-cn
+luci-i18n-nikki-zh-cn
+luci-i18n-mosdns-zh-cn
+luci-i18n-socat-zh-cn
+luci-i18n-ramfree-zh-cn
+luci-i18n-quickfile-zh-cn
+luci-i18n-diskman-zh-cn
+luci-i18n-adguardhome-zh-cn
+luci-i18n-nlbwmon-zh-cn
+luci-i18n-netspeedtest-zh-cn
+luci-i18n-ddns-zh-cn
+luci-i18n-natmap-zh-cn
+luci-i18n-samba4-zh-cn
+luci-i18n-upnp-zh-cn
+luci-i18n-watchcat-zh-cn
+luci-i18n-wol-zh-cn
+luci-i18n-frpc-zh-cn
+luci-i18n-eqos-zh-cn
+luci-i18n-commands-zh-cn

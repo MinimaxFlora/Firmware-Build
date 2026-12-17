@@ -38,7 +38,7 @@
 | 🔄 **バージョン自動検出** | ワークフローが毎日 OpenWrt 24.10.x と 25.12.x の最新版を検出し、新版があるときだけビルドします |
 | 📦 **公式 ImageBuilder** | [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) で公式 tarball から sha256 検証付きでビルド。Docker 不要、フルソースビルド不要 |
 | 🌐 **署名付きフィード** | サードパーティパッケージは署名付き [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) と [openwrt_package](https://github.com/MinimaxFlora/openwrt_package) から取得し、共有署名鍵は組み込み済み |
-| 🧾 **内容を検証** | `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip` のパッケージが manifest に無ければビルドは失敗します |
+| 🧾 **内容を検証** | `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` のパッケージが manifest に無ければビルドは失敗します |
 | 🏷️ **追跡可能なリリース** | タグとリリースは OpenWrt バージョン名で、SHA256 とパッケージ manifest を添付 |
 
 ## ⬇️ ダウンロードと書き込み
@@ -57,7 +57,7 @@
 
 ## 📦 同梱パッケージ
 
-完全なリストは [`config/packages.common`](config/packages.common) + [`config/packages.x86_64`](config/packages.x86_64) / [`config/packages.rockchip`](config/packages.rockchip) にあり、毎回のビルドで manifest と照合されます：
+完全なリストは [`config/24-config-common`](config/24-config-common) / [`config/25-config-common`](config/25-config-common) + the matching `config/<24|25>-config-musl-<x86_64|rockchip>` にあり、毎回のビルドで manifest と照合されます：
 
 - `dnsmasq-full`
 - `luci-compat`
@@ -127,7 +127,7 @@
 
 ## 🔨 自分でビルド
 
-リポジトリを fork して **Actions → Build ZeroWrt firmware → Run workflow** を実行してください。`force` を付けると現行版を再ビルドして再公開します。パッケージ変更は `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip` を編集します（公式フィードか署名付きフィードの両系列（24.10 / 25.12）・両アーキテクチャ（x86_64 / aarch64_generic）に存在する必要があります）。
+リポジトリを fork して **Actions → Build ZeroWrt firmware → Run workflow** を実行してください。`force` を付けると現行版を再ビルドして再公開します。パッケージ変更は `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` を編集します（公式フィードか署名付きフィードの両系列（24.10 / 25.12）・両アーキテクチャ（x86_64 / aarch64_generic）に存在する必要があります）。
 
 ## 🧩 仕組み
 

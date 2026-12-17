@@ -1,4 +1,4 @@
-# x86-64 only packages, merged after packages.common.
+# OpenWrt 24.10 x86_64 only packages, merged after 24-config-common.
 
 # Intel NIC
 kmod-igc

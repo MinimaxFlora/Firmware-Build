@@ -45,9 +45,11 @@ for needle in "ZeroWrt v25.12.6" "10.0.0.1" "abc123"; do
 done
 
 dupes=""
-for arch in x86-64 rockchip-armv8; do
-    d="$(bash scripts/packages-for.sh 25.12 "${arch}" | sort | uniq -d)"
-    [[ -z "${d}" ]] || dupes="${dupes} ${arch}:${d}"
+for series in 24.10 25.12; do
+    for arch in x86-64 rockchip-armv8; do
+        d="$(bash scripts/packages-for.sh "${series}" "${arch}" | sort | uniq -d)"
+        [[ -z "${d}" ]] || dupes="${dupes} ${series}/${arch}:${d}"
+    done
 done
 if [[ -z "${dupes}" ]]; then
     echo "ok - package list has no duplicates"
@@ -56,14 +58,25 @@ else
     fail=1
 fi
 
-pkgs24="$(bash scripts/packages-for.sh 24.10 rockchip-armv8)"
-pkgs_x86="$(bash scripts/packages-for.sh 25.12 x86-64)"
-if grep -qx "kmod-hwmon-pwmfan" <<<"${pkgs24}" && ! grep -qE "^(ddns-scripts-aliyun|kmod-tcp-bbr3|kmod-igc)$" <<<"${pkgs24}" \
-    && grep -qx "kmod-tcp-bbr3" <<<"${pkgs_x86}" && grep -qx "kmod-igc" <<<"${pkgs_x86}"; then
-    echo "ok - packages-for 24.10/rockchip adjusts set"
+pkgs24_rock="$(bash scripts/packages-for.sh 24.10 rockchip-armv8)"
+pkgs24_x86="$(bash scripts/packages-for.sh 24.10 x86-64)"
+pkgs25_rock="$(bash scripts/packages-for.sh 25.12 rockchip-armv8)"
+pkgs25_x86="$(bash scripts/packages-for.sh 25.12 x86-64)"
+if grep -qx "kmod-hwmon-pwmfan" <<<"${pkgs24_rock}" \
+    && grep -qx "kmod-hwmon-pwmfan" <<<"${pkgs25_rock}" \
+    && ! grep -qE "^(ddns-scripts-aliyun|kmod-tcp-bbr3|kmod-igc)$" <<<"${pkgs24_rock}" \
+    && ! grep -qx "ddns-scripts-aliyun" <<<"${pkgs24_x86}" \
+    && grep -qx "ddns-scripts-aliyun" <<<"${pkgs25_rock}" \
+    && grep -qx "ddns-scripts-aliyun" <<<"${pkgs25_x86}" \
+    && grep -qx "kmod-tcp-bbr3" <<<"${pkgs24_x86}" \
+    && grep -qx "kmod-tcp-bbr3" <<<"${pkgs25_x86}" \
+    && grep -qx "kmod-igc" <<<"${pkgs25_x86}" \
+    && ! grep -qx "kmod-hwmon-pwmfan" <<<"${pkgs25_x86}"; then
+    echo "ok - packages-for splits 24/25 and x86/rockchip sets"
 else
-    echo "FAIL - packages-for 24.10/rockchip"
+    echo "FAIL - packages-for series/arch split"
     fail=1
 fi
+check "packages-for rejects unknown series" 1 bash scripts/packages-for.sh 23.05 x86-64
 
 exit "${fail}"

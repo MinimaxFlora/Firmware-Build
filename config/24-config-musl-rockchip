@@ -1,0 +1,4 @@
+# OpenWrt 24.10 rockchip-armv8 only packages, merged after 24-config-common.
+
+# Platform
+kmod-hwmon-pwmfan

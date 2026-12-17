@@ -5,7 +5,7 @@ set -euo pipefail
 # Fails when any package from the list is missing from the manifest, so a
 # silently dropped package can never ship in a release.
 manifest="${1:?manifest path required}"
-list="${2:-config/packages.x86_64}"
+list="${2:-config/25-config-musl-x86_64}"
 [[ -f "${manifest}" ]] || {
     echo "::error::manifest not found: ${manifest}"
     exit 1

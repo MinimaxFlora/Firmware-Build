@@ -1,0 +1,4 @@
+# OpenWrt 25.12 rockchip-armv8 only packages, merged after 25-config-common.
+
+# Platform
+kmod-hwmon-pwmfan

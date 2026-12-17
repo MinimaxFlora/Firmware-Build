@@ -1,4 +1,4 @@
-# Shared ZeroWrt packages, one per line; '-' excludes a default package.
+# OpenWrt 25.12 shared ZeroWrt packages, one per line; '-' excludes a default package.
 # Packages the gh-action-imagebuilder action adds by default (dnsmasq-full,
 # luci-compat, ip-full, kmod-tun/inet-diag/nft-*, ttyd, base/firewall zh-cn,
 # openssh-sftp-server, apk/openssl on 25.x, luci-nginx via web_server: nginx,

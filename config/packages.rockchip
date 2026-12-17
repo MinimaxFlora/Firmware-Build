@@ -1,4 +1,0 @@
-# rockchip-armv8 only packages, merged after packages.common.
-
-# Platform
-kmod-hwmon-pwmfan
