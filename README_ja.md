@@ -57,7 +57,7 @@
 
 ## 📦 同梱パッケージ
 
-完全なリストは [`config/24-config-common`](config/24-config-common) / [`config/25-config-common`](config/25-config-common) + the matching `config/<24|25>-config-musl-<x86_64|rockchip>` にあり、毎回のビルドで manifest と照合されます：
+完全なリストは [`config/24-config-common`](config/24-config-common) / [`config/25-config-common`](config/25-config-common) + 対応する `config/<24|25>-config-musl-<x86_64|rockchip>` にあり、毎回のビルドで manifest と照合されます：
 
 - `dnsmasq-full`
 - `luci-compat`
@@ -78,7 +78,8 @@
 - `luci-theme-argon`
 - `luci-app-argon-config`
 - `luci-i18n-argon-config-zh-cn`
-- `autocore-x86`
+- `autocore-x86` (x86-64 のみ)
+- `autocore-arm` (rockchip のみ)
 - `luci-app-homeproxy`
 - `luci-app-nikki`
 - `luci-app-mosdns`
@@ -98,13 +99,13 @@
 - `luci-app-eqos`
 - `luci-app-netspeedtest`
 - `speedtest-cli`
-- `kmod-tcp-bbr3`
+- `kmod-tcp-bbr3` (x86-64 のみ)
 - `luci-app-commands`
 - `ddns-scripts`
 - `ddns-scripts-services`
 - `ddns-scripts-cloudflare`
 - `ddns-scripts-dnspod`
-- `ddns-scripts-aliyun`
+- `ddns-scripts-aliyun` (25.12 のみ)
 - `luci-i18n-homeproxy-zh-cn`
 - `luci-i18n-nikki-zh-cn`
 - `luci-i18n-mosdns-zh-cn`
@@ -124,15 +125,32 @@
 - `luci-i18n-eqos-zh-cn`
 - `luci-i18n-netspeedtest-zh-cn`
 - `luci-i18n-commands-zh-cn`
+- `kmod-igc` (x86-64 のみ)
+- `kmod-igb` (x86-64 のみ)
+- `kmod-e1000e` (x86-64 のみ)
+- `kmod-i40e` (x86-64 のみ)
+- `kmod-iavf` (x86-64 のみ)
+- `kmod-ixgbe` (x86-64 のみ)
+- `kmod-ixgbevf` (x86-64 のみ)
+- `kmod-r8169` (x86-64 のみ)
+- `kmod-r8125` (x86-64 のみ)
+- `kmod-usb-net-rtl8152` (x86-64 のみ)
+- `r8152-firmware` (x86-64 のみ)
+- `kmod-mlx4-core` (x86-64 のみ)
+- `kmod-mlx5-core` (x86-64 のみ)
+- `kmod-vmxnet3` (x86-64 のみ)
+- `kmod-drm-i915` (x86-64 のみ)
+- `i915-firmware-dmc` (x86-64 のみ)
+- `kmod-hwmon-pwmfan` (rockchip のみ)
 
 ## 🔨 自分でビルド
 
-リポジトリを fork して **Actions → Build ZeroWrt firmware → Run workflow** を実行してください。手動実行では現行版を常に再ビルドして再公開します。既存の同バージョンの release と tag は自動で削除され、再作成されます。パッケージ変更は `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` を編集します（公式フィードか署名付きフィードの両系列（24.10 / 25.12）・両アーキテクチャ（x86_64 / aarch64_generic）に存在する必要があります）。
+リポジトリを fork して **Actions → Build ZeroWrt firmware → Run workflow** を実行してください。手動実行では現行版を常に再ビルドして再公開します。既存の同バージョンの release と tag は自動で削除され、再作成されます。パッケージ変更は `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` を編集します（各パッケージは、それを含む設定に対応する系列とアーキテクチャの公式フィードか署名付きフィードに存在する必要があります）。
 
 ## 🧩 仕組み
 
 1. `scripts/detect-version.sh` が downloads.openwrt.org から最新 24.10.x と 25.12.x を解決します。
-2. release `v<バージョン>` が既にあれば、そのまま終了します。
+2. スケジュールと push の実行では、release `v<バージョン>` が既にあるバージョンをスキップします。手動実行では常に再ビルドして再公開します。
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) がパッケージリスト、LAN IP `10.0.0.1`、デフォルトパスワード（ハッシュのみ埋め込み）でビルドします。
 4. `scripts/assert-manifest.sh` が全パッケージの存在を検証します。
 5. イメージを `zerowrt-<バージョン>-…` に改名し、チェックサム付きで tag + release `v<バージョン>` として公開します。

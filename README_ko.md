@@ -57,7 +57,7 @@
 
 ## 📦 포함 패키지
 
-전체 목록은 [`config/24-config-common`](config/24-config-common) / [`config/25-config-common`](config/25-config-common) + the matching `config/<24|25>-config-musl-<x86_64|rockchip>`에 있으며 매 빌드마다 manifest와 대조합니다:
+전체 목록은 [`config/24-config-common`](config/24-config-common) / [`config/25-config-common`](config/25-config-common) + 해당 `config/<24|25>-config-musl-<x86_64|rockchip>`에 있으며 매 빌드마다 manifest와 대조합니다:
 
 - `dnsmasq-full`
 - `luci-compat`
@@ -78,7 +78,8 @@
 - `luci-theme-argon`
 - `luci-app-argon-config`
 - `luci-i18n-argon-config-zh-cn`
-- `autocore-x86`
+- `autocore-x86` (x86-64 전용)
+- `autocore-arm` (rockchip 전용)
 - `luci-app-homeproxy`
 - `luci-app-nikki`
 - `luci-app-mosdns`
@@ -98,13 +99,13 @@
 - `luci-app-eqos`
 - `luci-app-netspeedtest`
 - `speedtest-cli`
-- `kmod-tcp-bbr3`
+- `kmod-tcp-bbr3` (x86-64 전용)
 - `luci-app-commands`
 - `ddns-scripts`
 - `ddns-scripts-services`
 - `ddns-scripts-cloudflare`
 - `ddns-scripts-dnspod`
-- `ddns-scripts-aliyun`
+- `ddns-scripts-aliyun` (25.12 전용)
 - `luci-i18n-homeproxy-zh-cn`
 - `luci-i18n-nikki-zh-cn`
 - `luci-i18n-mosdns-zh-cn`
@@ -124,15 +125,32 @@
 - `luci-i18n-eqos-zh-cn`
 - `luci-i18n-netspeedtest-zh-cn`
 - `luci-i18n-commands-zh-cn`
+- `kmod-igc` (x86-64 전용)
+- `kmod-igb` (x86-64 전용)
+- `kmod-e1000e` (x86-64 전용)
+- `kmod-i40e` (x86-64 전용)
+- `kmod-iavf` (x86-64 전용)
+- `kmod-ixgbe` (x86-64 전용)
+- `kmod-ixgbevf` (x86-64 전용)
+- `kmod-r8169` (x86-64 전용)
+- `kmod-r8125` (x86-64 전용)
+- `kmod-usb-net-rtl8152` (x86-64 전용)
+- `r8152-firmware` (x86-64 전용)
+- `kmod-mlx4-core` (x86-64 전용)
+- `kmod-mlx5-core` (x86-64 전용)
+- `kmod-vmxnet3` (x86-64 전용)
+- `kmod-drm-i915` (x86-64 전용)
+- `i915-firmware-dmc` (x86-64 전용)
+- `kmod-hwmon-pwmfan` (rockchip 전용)
 
 ## 🔨 직접 빌드
 
-저장소를 fork한 뒤 **Actions → Build ZeroWrt firmware → Run workflow**를 실행하세요. 수동 실행하면 현재 버전을 항상 다시 빌드해 재공개합니다. 기존의 같은 버전 release와 tag는 자동으로 삭제된 뒤 다시 생성됩니다. 패키지 변경은 `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`를 편집하세요(공식 피드나 서명 피드의 두 시리즈(24.10 / 25.12)와 두 아키텍처(x86_64 / aarch64_generic)에 있어야 합니다).
+저장소를 fork한 뒤 **Actions → Build ZeroWrt firmware → Run workflow**를 실행하세요. 수동 실행하면 현재 버전을 항상 다시 빌드해 재공개합니다. 기존의 같은 버전 release와 tag는 자동으로 삭제된 뒤 다시 생성됩니다. 패키지 변경은 `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`를 편집하세요(각 패키지는 해당 설정을 포함하는 시리즈와 아키텍처의 공식 피드나 서명 피드에 있어야 합니다).
 
 ## 🧩 작동 방식
 
 1. `scripts/detect-version.sh`가 downloads.openwrt.org에서 최신 24.10.x와 25.12.x를 확인합니다.
-2. release `v<버전>`이 이미 있으면 그대로 종료합니다.
+2. 예약 및 push 실행에서는 release `v<버전>`이 이미 있는 버전을 건너뜁니다. 수동 실행에서는 항상 다시 빌드해 재공개합니다.
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)가 패키지 목록, LAN IP `10.0.0.1`, 기본 비밀번호(해시만 내장)로 빌드합니다.
 4. `scripts/assert-manifest.sh`가 모든 패키지 존재를 검증합니다.
 5. 이미지를 `zerowrt-<버전>-…`으로 바꾸고 체크섬과 함께 tag + release `v<버전>`로 공개합니다.

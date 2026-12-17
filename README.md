@@ -78,7 +78,8 @@ The full expected set lives in [`config/24-config-common`](config/24-config-comm
 - `luci-theme-argon`
 - `luci-app-argon-config`
 - `luci-i18n-argon-config-zh-cn`
-- `autocore-x86`
+- `autocore-x86` (x86-64 only)
+- `autocore-arm` (rockchip only)
 - `luci-app-homeproxy`
 - `luci-app-nikki`
 - `luci-app-mosdns`
@@ -98,13 +99,13 @@ The full expected set lives in [`config/24-config-common`](config/24-config-comm
 - `luci-app-eqos`
 - `luci-app-netspeedtest`
 - `speedtest-cli`
-- `kmod-tcp-bbr3`
+- `kmod-tcp-bbr3` (x86-64 only)
 - `luci-app-commands`
 - `ddns-scripts`
 - `ddns-scripts-services`
 - `ddns-scripts-cloudflare`
 - `ddns-scripts-dnspod`
-- `ddns-scripts-aliyun`
+- `ddns-scripts-aliyun` (25.12 only)
 - `luci-i18n-homeproxy-zh-cn`
 - `luci-i18n-nikki-zh-cn`
 - `luci-i18n-mosdns-zh-cn`
@@ -124,15 +125,32 @@ The full expected set lives in [`config/24-config-common`](config/24-config-comm
 - `luci-i18n-eqos-zh-cn`
 - `luci-i18n-netspeedtest-zh-cn`
 - `luci-i18n-commands-zh-cn`
+- `kmod-igc` (x86-64 only)
+- `kmod-igb` (x86-64 only)
+- `kmod-e1000e` (x86-64 only)
+- `kmod-i40e` (x86-64 only)
+- `kmod-iavf` (x86-64 only)
+- `kmod-ixgbe` (x86-64 only)
+- `kmod-ixgbevf` (x86-64 only)
+- `kmod-r8169` (x86-64 only)
+- `kmod-r8125` (x86-64 only)
+- `kmod-usb-net-rtl8152` (x86-64 only)
+- `r8152-firmware` (x86-64 only)
+- `kmod-mlx4-core` (x86-64 only)
+- `kmod-mlx5-core` (x86-64 only)
+- `kmod-vmxnet3` (x86-64 only)
+- `kmod-drm-i915` (x86-64 only)
+- `i915-firmware-dmc` (x86-64 only)
+- `kmod-hwmon-pwmfan` (rockchip only)
 
 ## 🔨 Build it yourself
 
-Fork the repository and run **Actions → Build ZeroWrt firmware → Run workflow**. A manual run always rebuilds and re-releases the current version: any existing release and tag for it are deleted and recreated automatically. To change the package set, edit `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` — packages must exist in the official feed or the two signed feeds for both series (24.10 / 25.12) and both architectures (x86_64 / aarch64_generic).
+Fork the repository and run **Actions → Build ZeroWrt firmware → Run workflow**. A manual run always rebuilds and re-releases the current version: any existing release and tag for it are deleted and recreated automatically. To change the package set, edit `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` — each package must exist in the official feed or the two signed feeds for the series and architecture whose config includes it.
 
 ## 🧩 How it works
 
 1. `scripts/detect-version.sh` resolves the latest 24.10.x and 25.12.x releases from downloads.openwrt.org.
-2. If release `v<version>` already exists, the run ends as a no-op.
+2. Scheduled and push runs skip a version whose release `v<version>` already exists; a manual run always rebuilds and re-releases it.
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) builds the firmware with the package list, LAN IP `10.0.0.1` and the default password (embedded as a hash only).
 4. `scripts/assert-manifest.sh` verifies every expected package is in the manifest.
 5. Images are renamed to `zerowrt-<version>-…`, checksummed, and published as tag + release `v<version>`.

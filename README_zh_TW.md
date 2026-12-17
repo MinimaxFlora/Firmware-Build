@@ -57,7 +57,7 @@
 
 ## 📦 內建軟體包
 
-完整清單在 [`config/24-config-common`](config/24-config-common) / [`config/25-config-common`](config/25-config-common) + the matching `config/<24|25>-config-musl-<x86_64|rockchip>`，每次建置都會與 manifest 逐項斷言：
+完整清單在 [`config/24-config-common`](config/24-config-common) / [`config/25-config-common`](config/25-config-common) + 對應的 `config/<24|25>-config-musl-<x86_64|rockchip>`，每次建置都會與 manifest 逐項斷言：
 
 - `dnsmasq-full`
 - `luci-compat`
@@ -78,7 +78,8 @@
 - `luci-theme-argon`
 - `luci-app-argon-config`
 - `luci-i18n-argon-config-zh-cn`
-- `autocore-x86`
+- `autocore-x86`（僅 x86-64）
+- `autocore-arm`（僅 rockchip）
 - `luci-app-homeproxy`
 - `luci-app-nikki`
 - `luci-app-mosdns`
@@ -98,13 +99,13 @@
 - `luci-app-eqos`
 - `luci-app-netspeedtest`
 - `speedtest-cli`
-- `kmod-tcp-bbr3`
+- `kmod-tcp-bbr3`（僅 x86-64）
 - `luci-app-commands`
 - `ddns-scripts`
 - `ddns-scripts-services`
 - `ddns-scripts-cloudflare`
 - `ddns-scripts-dnspod`
-- `ddns-scripts-aliyun`
+- `ddns-scripts-aliyun`（僅 25.12）
 - `luci-i18n-homeproxy-zh-cn`
 - `luci-i18n-nikki-zh-cn`
 - `luci-i18n-mosdns-zh-cn`
@@ -124,15 +125,32 @@
 - `luci-i18n-eqos-zh-cn`
 - `luci-i18n-netspeedtest-zh-cn`
 - `luci-i18n-commands-zh-cn`
+- `kmod-igc`（僅 x86-64）
+- `kmod-igb`（僅 x86-64）
+- `kmod-e1000e`（僅 x86-64）
+- `kmod-i40e`（僅 x86-64）
+- `kmod-iavf`（僅 x86-64）
+- `kmod-ixgbe`（僅 x86-64）
+- `kmod-ixgbevf`（僅 x86-64）
+- `kmod-r8169`（僅 x86-64）
+- `kmod-r8125`（僅 x86-64）
+- `kmod-usb-net-rtl8152`（僅 x86-64）
+- `r8152-firmware`（僅 x86-64）
+- `kmod-mlx4-core`（僅 x86-64）
+- `kmod-mlx5-core`（僅 x86-64）
+- `kmod-vmxnet3`（僅 x86-64）
+- `kmod-drm-i915`（僅 x86-64）
+- `i915-firmware-dmc`（僅 x86-64）
+- `kmod-hwmon-pwmfan`（僅 rockchip）
 
 ## 🔨 自行建置
 
-Fork 本倉庫後執行 **Actions → Build ZeroWrt firmware → Run workflow**；手動執行會自動重建並重新發布目前版本：已有的同版本 release 和 tag 會被自動刪除後重新建立，無需勾選任何選項。修改軟體包請編輯 `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`——軟體包必須存在於官方源或兩個簽名源的兩個系列（24.10 / 25.12）與兩種架構（x86_64 / aarch64_generic）目錄。
+Fork 本倉庫後執行 **Actions → Build ZeroWrt firmware → Run workflow**；手動執行會自動重建並重新發布目前版本：已有的同版本 release 和 tag 會被自動刪除後重新建立，無需勾選任何選項。修改軟體包請編輯 `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`——每個軟體包必須存在於其所在設定對應的系列與架構的官方源或兩個簽名源目錄中。
 
 ## 🧩 運作方式
 
 1. `scripts/detect-version.sh` 從 downloads.openwrt.org 解析最新 24.10.x 與 25.12.x。
-2. 若 release `v<版本>` 已存在，本次執行直接結束。
+2. 定時與推送觸發時，若 release `v<版本>` 已存在則跳過該版本；手動執行則始終重建並重新發布。
 3. [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 按軟體包清單、LAN IP `10.0.0.1` 與預設密碼（僅嵌入雜湊）建置韌體。
 4. `scripts/assert-manifest.sh` 斷言每個預期軟體包都在 manifest 中。
 5. 映像檔重新命名為 `zerowrt-<版本>-…`，產生校驗後以 tag + release `v<版本>` 發布。
