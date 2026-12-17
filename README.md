@@ -38,7 +38,7 @@
 | 🔄 **Auto version detection** | The workflow detects the latest OpenWrt 24.10.x and 25.12.x point releases daily and builds only when a new one appears |
 | 📦 **Official ImageBuilder** | Built with [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) from the official tarball, sha256-verified — no Docker, no full source compile |
 | 🌐 **Signed package feeds** | Third-party packages come from the signed [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) and [openwrt_package](https://github.com/MinimaxFlora/openwrt_package) feeds; the shared signing key is pre-installed |
-| 🧾 **Verified contents** | The build fails unless every package in `config/x86_64.config` / `config/rockchip.config` is present in the firmware manifest |
+| 🧾 **Verified contents** | The build fails unless every package in `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip` is present in the firmware manifest |
 | 🏷️ **Traceable releases** | Tag and release are named after the OpenWrt version, with SHA256 sums and the full package manifest attached |
 
 ## ⬇️ Download & flash
@@ -57,7 +57,7 @@ Grab the latest image from [Releases](https://github.com/MinimaxFlora/Firmware-B
 
 ## 📦 Included packages
 
-The full expected set lives in [`config/x86_64.config`](config/x86_64.config) / [`config/rockchip.config`](config/rockchip.config) and is asserted against the manifest on every build:
+The full expected set lives in [`config/packages.common`](config/packages.common) + [`config/packages.x86_64`](config/packages.x86_64) / [`config/packages.rockchip`](config/packages.rockchip) and is asserted against the manifest on every build:
 
 - `dnsmasq-full`
 - `luci-compat`
@@ -127,7 +127,7 @@ The full expected set lives in [`config/x86_64.config`](config/x86_64.config) / 
 
 ## 🔨 Build it yourself
 
-Fork the repository and run **Actions → Build ZeroWrt firmware → Run workflow**. Tick `force` to rebuild and re-release the current version. To change the package set, edit `config/x86_64.config` / `config/rockchip.config` — packages must exist in the official feed or the two signed feeds for both series (24.10 / 25.12) and both architectures (x86_64 / aarch64_generic).
+Fork the repository and run **Actions → Build ZeroWrt firmware → Run workflow**. Tick `force` to rebuild and re-release the current version. To change the package set, edit `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip` — packages must exist in the official feed or the two signed feeds for both series (24.10 / 25.12) and both architectures (x86_64 / aarch64_generic).
 
 ## 🧩 How it works
 

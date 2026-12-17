@@ -38,7 +38,7 @@
 | 🔄 **버전 자동 감지** | 워크플로가 매일 OpenWrt 24.10.x와 25.12.x 최신 버전을 감지하고 새 버전이 있을 때만 빌드합니다 |
 | 📦 **공식 ImageBuilder** | [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder)로 공식 tarball에서 sha256 검증 후 빌드. Docker 불필요, 전체 소스 빌드 불필요 |
 | 🌐 **서명된 피드** | 서드파티 패키지는 서명된 [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld)와 [openwrt_package](https://github.com/MinimaxFlora/openwrt_package)에서 가져오며 공유 서명 키가 내장되어 있습니다 |
-| 🧾 **내용 검증** | `config/x86_64.config` / `config/rockchip.config`의 패키지가 manifest에 없으면 빌드가 실패합니다 |
+| 🧾 **내용 검증** | `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip`의 패키지가 manifest에 없으면 빌드가 실패합니다 |
 | 🏷️ **추적 가능한 릴리스** | 태그와 릴리스는 OpenWrt 버전 이름이며 SHA256과 패키지 manifest를 첨부합니다 |
 
 ## ⬇️ 다운로드와 플래싱
@@ -57,7 +57,7 @@
 
 ## 📦 포함 패키지
 
-전체 목록은 [`config/x86_64.config`](config/x86_64.config) / [`config/rockchip.config`](config/rockchip.config)에 있으며 매 빌드마다 manifest와 대조합니다:
+전체 목록은 [`config/packages.common`](config/packages.common) + [`config/packages.x86_64`](config/packages.x86_64) / [`config/packages.rockchip`](config/packages.rockchip)에 있으며 매 빌드마다 manifest와 대조합니다:
 
 - `dnsmasq-full`
 - `luci-compat`
@@ -127,7 +127,7 @@
 
 ## 🔨 직접 빌드
 
-저장소를 fork한 뒤 **Actions → Build ZeroWrt firmware → Run workflow**를 실행하세요. `force`를 선택하면 현재 버전을 다시 빌드해 재공개합니다. 패키지 변경은 `config/x86_64.config` / `config/rockchip.config`를 편집하세요(공식 피드나 서명 피드의 두 시리즈(24.10 / 25.12)와 두 아키텍처(x86_64 / aarch64_generic)에 있어야 합니다).
+저장소를 fork한 뒤 **Actions → Build ZeroWrt firmware → Run workflow**를 실행하세요. `force`를 선택하면 현재 버전을 다시 빌드해 재공개합니다. 패키지 변경은 `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip`를 편집하세요(공식 피드나 서명 피드의 두 시리즈(24.10 / 25.12)와 두 아키텍처(x86_64 / aarch64_generic)에 있어야 합니다).
 
 ## 🧩 작동 방식
 

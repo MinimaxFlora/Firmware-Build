@@ -33,7 +33,7 @@ concurrency:
 jobs:
   build:
     name: Build ZeroWrt ${{ matrix.series }} (${{ matrix.label }})
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -117,7 +117,7 @@ jobs:
       - name: Build firmware
         if: steps.check.outputs.exists != 'true'
         id: build
-        uses: MinimaxFlora/gh-action-imagebuilder@v8.3
+        uses: MinimaxFlora/gh-action-imagebuilder@v8.4
         with:
           arch: ${{ matrix.arch }}
           version: ${{ steps.detect.outputs.version }}
@@ -159,7 +159,7 @@ jobs:
   publish:
     name: Publish ZeroWrt ${{ matrix.series }}
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:

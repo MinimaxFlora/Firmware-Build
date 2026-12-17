@@ -38,7 +38,7 @@
 | 🔄 **自动检测版本** | 工作流每天检测 OpenWrt 24.10.x 与 25.12.x 最新小版本，有新版才构建 |
 | 📦 **官方 ImageBuilder** | 使用 [gh-action-imagebuilder](https://github.com/MinimaxFlora/gh-action-imagebuilder) 基于官方 tarball 构建并校验 sha256，无 Docker、无完整源码编译 |
 | 🌐 **签名软件源** | 第三方软件包来自签名源 [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) 与 [openwrt_package](https://github.com/MinimaxFlora/openwrt_package)，共享签名公钥已预置 |
-| 🧾 **内容可验证** | `config/x86_64.config` / `config/rockchip.config` 中任一软件包不在固件 manifest 中，构建直接失败 |
+| 🧾 **内容可验证** | `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip` 中任一软件包不在固件 manifest 中，构建直接失败 |
 | 🏷️ **发布可追溯** | tag 与 release 按 OpenWrt 版本命名，附 SHA256 校验与完整软件包清单 |
 
 ## ⬇️ 下载与刷机
@@ -57,7 +57,7 @@
 
 ## 📦 内置软件包
 
-完整清单在 [`config/x86_64.config`](config/x86_64.config) / [`config/rockchip.config`](config/rockchip.config)，每次构建都会与 manifest 逐项断言：
+完整清单在 [`config/packages.common`](config/packages.common) + [`config/packages.x86_64`](config/packages.x86_64) / [`config/packages.rockchip`](config/packages.rockchip)，每次构建都会与 manifest 逐项断言：
 
 - `dnsmasq-full`
 - `luci-compat`
@@ -127,7 +127,7 @@
 
 ## 🔨 自行构建
 
-Fork 本仓库后运行 **Actions → Build ZeroWrt firmware → Run workflow**；勾选 `force` 可强制重建并重新发布当前版本。修改软件包请编辑 `config/x86_64.config` / `config/rockchip.config`——软件包必须存在于官方源或两个签名源的两个系列（24.10 / 25.12）与两种架构（x86_64 / aarch64_generic）目录。
+Fork 本仓库后运行 **Actions → Build ZeroWrt firmware → Run workflow**；勾选 `force` 可强制重建并重新发布当前版本。修改软件包请编辑 `config/packages.common` + `config/packages.x86_64` / `config/packages.rockchip`——软件包必须存在于官方源或两个签名源的两个系列（24.10 / 25.12）与两种架构（x86_64 / aarch64_generic）目录。
 
 ## 🧩 工作原理
 
