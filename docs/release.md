@@ -22,15 +22,18 @@
 | --- | --- |
 | Daily schedule | New point release upstream and no `v<version>` release yet |
 | Push to master | Same condition (docs-only pushes are ignored) |
-| Manual dispatch | Same condition, or `force: true` to rebuild the current version |
+| Manual dispatch | Always rebuilds and re-releases the current version (no option to tick) |
 
-`force` deletes the existing release and tag, then recreates them from the
-new build. Use it after package/default changes that must ship immediately;
+A manual dispatch deletes the existing release and tag at publish time,
+then recreates them from the new build; schedule and push runs never do
+this, they skip a version whose release already exists. Use a manual
+dispatch after package/default changes that must ship immediately;
 announce it, because the asset checksums change under the same tag.
 
 ## Debugging a missing release
 
 1. `bash scripts/detect-version.sh` — what does upstream offer?
-2. Does `v<version>` already exist? Then the run correctly no-oped.
+2. Does `v<version>` already exist and the run was scheduled or pushed?
+   Then the run correctly no-oped; dispatch manually to rebuild it.
 3. Check the build run: detection, existence check, build, manifest
    assertion and publish are separate steps with distinct failures.

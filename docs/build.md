@@ -17,13 +17,14 @@ All in `.github/workflows/build.yml` (step *Build firmware*) plus
 
 ## Triggers
 
-- `workflow_dispatch` — manual; `force: true` rebuilds/re-releases the
-  current version (deletes the old release + tag first).
+- `workflow_dispatch` — manual; always rebuilds/re-releases the current
+  version (publish deletes the old release + tag first, then recreates
+  them; there is no force option to tick).
 - `schedule` — daily 11:00 Asia/Shanghai; no-op unless upstream shipped a
   new point release in either series.
-- `push` to `master` (docs/assets ignored) — same idempotent path, so a
-  package-list change only releases with the next version unless forced.
-  Use `force` after changing packages/defaults if users need it now.
+- `push` to `master` (docs/assets ignored) — same idempotent path as the
+  schedule, so a package-list change only releases with the next version.
+  Dispatch manually after changing packages/defaults if users need it now.
 
 ## Local verification
 
@@ -47,4 +48,5 @@ the same `INPUT_*` environment, but the build workflow is the reference.
 2. Add it (and its `luci-i18n-*-zh-cn` if it has one) to
    `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`, keeping duplicates out (`tests/run.sh` checks).
 3. Update the package list in all five READMEs.
-4. Push once; dispatch with `force` if the current release must include it.
+4. Push once; dispatch manually if the current release must include it
+   (the old release + tag are deleted and recreated automatically).

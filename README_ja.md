@@ -127,7 +127,7 @@
 
 ## 🔨 自分でビルド
 
-リポジトリを fork して **Actions → Build ZeroWrt firmware → Run workflow** を実行してください。`force` を付けると現行版を再ビルドして再公開します。パッケージ変更は `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` を編集します（公式フィードか署名付きフィードの両系列（24.10 / 25.12）・両アーキテクチャ（x86_64 / aarch64_generic）に存在する必要があります）。
+リポジトリを fork して **Actions → Build ZeroWrt firmware → Run workflow** を実行してください。手動実行では現行版を常に再ビルドして再公開します。既存の同バージョンの release と tag は自動で削除され、再作成されます。パッケージ変更は `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>` を編集します（公式フィードか署名付きフィードの両系列（24.10 / 25.12）・両アーキテクチャ（x86_64 / aarch64_generic）に存在する必要があります）。
 
 ## 🧩 仕組み
 

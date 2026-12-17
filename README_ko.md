@@ -127,7 +127,7 @@
 
 ## 🔨 직접 빌드
 
-저장소를 fork한 뒤 **Actions → Build ZeroWrt firmware → Run workflow**를 실행하세요. `force`를 선택하면 현재 버전을 다시 빌드해 재공개합니다. 패키지 변경은 `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`를 편집하세요(공식 피드나 서명 피드의 두 시리즈(24.10 / 25.12)와 두 아키텍처(x86_64 / aarch64_generic)에 있어야 합니다).
+저장소를 fork한 뒤 **Actions → Build ZeroWrt firmware → Run workflow**를 실행하세요. 수동 실행하면 현재 버전을 항상 다시 빌드해 재공개합니다. 기존의 같은 버전 release와 tag는 자동으로 삭제된 뒤 다시 생성됩니다. 패키지 변경은 `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`를 편집하세요(공식 피드나 서명 피드의 두 시리즈(24.10 / 25.12)와 두 아키텍처(x86_64 / aarch64_generic)에 있어야 합니다).
 
 ## 🧩 작동 방식
 

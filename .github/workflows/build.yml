@@ -4,16 +4,14 @@ name: Build ZeroWrt firmware
 # and rockchip (NanoPi R2S/R4S/R5S, plus R76S on 25.12) firmware with
 # gh-action-imagebuilder, and publishes one tag + release per version:
 # v<24.10.x> and v<25.12.x>.
-# When a release already exists its builds are skipped (unless forced),
-# so the daily schedule only builds when upstream ships a new point release.
+# Manual dispatch always rebuilds and re-releases: publish deletes any
+# existing release and tag for the version, then recreates them, so there
+# is no force option to tick. Schedule and push runs skip a version whose
+# release already exists, so the daily schedule only builds when upstream
+# ships a new point release instead of churning the same release daily.
 
 on:
   workflow_dispatch:
-    inputs:
-      force:
-        description: Rebuild and re-release even if the tags already exist
-        type: boolean
-        default: false
   schedule:
     - cron: "0 3 * * *" # daily 11:00 Asia/Shanghai
   push:
@@ -92,22 +90,22 @@ jobs:
         run: |
           set -euo pipefail
           tag="v${{ steps.detect.outputs.version }}"
-          if [[ "${{ inputs.force }}" != "true" ]] && gh release view "$tag" >/dev/null 2>&1; then
-            echo "exists=true" >>"$GITHUB_OUTPUT"
+          if [[ "${{ github.event_name }}" != "workflow_dispatch" ]] && gh release view "$tag" >/dev/null 2>&1; then
+            echo "skip=true" >>"$GITHUB_OUTPUT"
             echo "Release $tag already exists, skipping build."
           else
-            echo "exists=false" >>"$GITHUB_OUTPUT"
+            echo "skip=false" >>"$GITHUB_OUTPUT"
           fi
 
       - name: Cache ImageBuilder
-        if: steps.check.outputs.exists != 'true'
+        if: steps.check.outputs.skip != 'true'
         uses: actions/cache@v6
         with:
           path: ~/.cache/imagebuilder
           key: ib-${{ matrix.arch }}-${{ matrix.series }}-v1
 
       - name: Read package list
-        if: steps.check.outputs.exists != 'true'
+        if: steps.check.outputs.skip != 'true'
         id: pkgs
         run: |
           set -euo pipefail
@@ -115,7 +113,7 @@ jobs:
           echo "packages=$(tr '\n' ' ' <packages.txt)" >>"$GITHUB_OUTPUT"
 
       - name: Build firmware
-        if: steps.check.outputs.exists != 'true'
+        if: steps.check.outputs.skip != 'true'
         id: build
         uses: MinimaxFlora/gh-action-imagebuilder@v8.4
         with:
@@ -130,11 +128,11 @@ jobs:
           packages: ${{ steps.pkgs.outputs.packages }}
 
       - name: Assert manifest
-        if: steps.check.outputs.exists != 'true'
+        if: steps.check.outputs.skip != 'true'
         run: bash scripts/assert-manifest.sh "${{ steps.build.outputs.manifest_path }}" packages.txt
 
       - name: Stage release assets
-        if: steps.check.outputs.exists != 'true'
+        if: steps.check.outputs.skip != 'true'
         run: |
           set -euo pipefail
           version="${{ steps.detect.outputs.version }}"
@@ -149,7 +147,7 @@ jobs:
           ls -lh dist
 
       - name: Upload assets
-        if: steps.check.outputs.exists != 'true'
+        if: steps.check.outputs.skip != 'true'
         uses: actions/upload-artifact@v7
         with:
           name: dist-${{ matrix.series }}-${{ matrix.label }}
@@ -194,12 +192,15 @@ jobs:
           fi
           (cd dist && sha256sum zerowrt-* >sha256sums.txt)
           bash scripts/release-notes.sh "$version" dist/sha256sums.txt >release-notes.md
-          if [[ "${{ inputs.force }}" == "true" ]]; then
-            gh release delete "v${version}" --cleanup-tag --yes || true
-          fi
+          # A manual rebuild replaces the release in place; deleting first
+          # also covers a leftover tag with no release, which would
+          # otherwise be reused and point at the old commit.
+          gh release delete "v${version}" --cleanup-tag --yes || true
+          gh api -X DELETE "repos/${{ github.repository }}/git/refs/tags/v${version}" >/dev/null 2>&1 || true
           latest=false
           [[ "${{ matrix.series }}" == "25.12" ]] && latest=true
           gh release create "v${version}" dist/* \
+            --target "${{ github.sha }}" \
             --title "✨ ZeroWrt v${version} 更新内容" \
             --notes-file release-notes.md \
             --latest="${latest}"

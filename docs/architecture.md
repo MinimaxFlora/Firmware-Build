@@ -32,7 +32,9 @@ GitHub Actions (build.yml)
   (opkg on 24.10, apk on 25.12).
 - **Idempotent release.** The existence check runs before the expensive
   build, so schedule/push triggers are cheap no-ops when nothing changed.
-  `force` is the explicit escape hatch for rebuilding the same version.
+  A manual dispatch is the escape hatch for rebuilding the same version:
+  it always builds, and publish deletes the old release + tag before
+  recreating them, so no force option needs ticking.
 - **Assertion over trust.** ImageBuilder/apk can silently skip or fail in
   ways that still produce an image; the manifest assertion turns "package
   missing" into a red build instead of a broken router.

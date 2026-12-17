@@ -23,7 +23,8 @@ official ImageBuilder via
 
 ```
 detect latest 24.10.x + 25.12.x (scripts/detect-version.sh <series>)
-→ release v<version> already exists? stop (unless force)
+→ release v<version> already exists? stop on schedule/push;
+  manual dispatch always rebuilds and publish deletes + recreates it
 → read config/25-config-musl-x86_64
 → gh-action-imagebuilder builds firmware (official IB + two signed feeds)
 → assert every package in manifest (scripts/assert-manifest.sh)

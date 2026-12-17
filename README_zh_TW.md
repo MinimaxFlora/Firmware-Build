@@ -127,7 +127,7 @@
 
 ## 🔨 自行建置
 
-Fork 本倉庫後執行 **Actions → Build ZeroWrt firmware → Run workflow**；勾選 `force` 可強制重建並重新發布目前版本。修改軟體包請編輯 `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`——軟體包必須存在於官方源或兩個簽名源的兩個系列（24.10 / 25.12）與兩種架構（x86_64 / aarch64_generic）目錄。
+Fork 本倉庫後執行 **Actions → Build ZeroWrt firmware → Run workflow**；手動執行會自動重建並重新發布目前版本：已有的同版本 release 和 tag 會被自動刪除後重新建立，無需勾選任何選項。修改軟體包請編輯 `config/24-config-common` / `config/25-config-common` + `config/<24|25>-config-musl-<x86_64|rockchip>`——軟體包必須存在於官方源或兩個簽名源的兩個系列（24.10 / 25.12）與兩種架構（x86_64 / aarch64_generic）目錄。
 
 ## 🧩 運作方式
 
